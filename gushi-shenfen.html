@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的古代身份 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#efe6d0;color:#2b2118;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fffdf6;border:1px solid #e8dcc3;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(60,40,20,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #b98a2f;color:#b98a2f;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#a63a2e;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#5c4a33;margin-bottom:16px}
+.meta{font-size:13px;color:#9a8a6d;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#a63a2e;color:#fff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#a63a2e;border:1.5px solid #a63a2e}
+.note{font-size:12px;color:#a99a80;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#9a8a6d;margin-bottom:8px}
+.progress{height:8px;background:#e3d5b8;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#a63a2e,#d4a017);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #e0d3b8;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#2b2118;cursor:pointer}
+.opt:active{border-color:#a63a2e;background:#fdf6ec}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#f3e8d3;color:#a63a2e;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#9a8a6d;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:42px;color:#a63a2e;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#f3e2c7;color:#8c5a1d;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#5c4a33;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #c9a86a;background:#fdf8ec;border-radius:10px;padding:13px 12px;font-size:15px;color:#7a5a1d;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#9a8a6d;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:64px;font-size:13px;color:#5c4a33;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#eee2c8;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#a63a2e,#d4a017);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#9a8a6d;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#a63a2e;margin:16px 0 4px}
+.divider{height:1px;background:#e8dcc3;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的古代身份</h1>
+      <p class="sub">30 道生活小题，测测你穿越回古代会是什么身份——隐士、将军、谋士，还是侠客？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的古代身份是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {
+  ys: {name:"隐士", tag:"山野清修 · 淡泊名利", desc:"你生性淡泊，最怕热闹和应酬。对你来说，最好的日子就是一壶清茶、一卷闲书，没人打扰。你不是逃避世界，只是不想被世界推着走。别人眼中的“佛系”，在你这里是清醒的选择。", share:"我是隐士，淡泊明志，你呢？"},
+  jj: {name:"将军", tag:"沙场点兵 · 果敢担当", desc:"你天生有担当，越是关键时刻越冷静。别人慌的时候，你已经在想办法；别人退的时候，你第一个顶上去。跟着你混，心里踏实。", share:"我是将军，天生带队冲锋，你呢？"},
+  ms: {name:"谋士", tag:"运筹帷幄 · 智计百出", desc:"你的脑子转得比别人快三步。别人还在看眼前，你已经算到了三步之后。不动声色之间，事情就按你的剧本走了。低调，是你最强的伪装。", share:"我是谋士，算无遗策，你呢？"},
+  xk: {name:"侠客", tag:"快意恩仇 · 行侠仗义", desc:"你活得潇洒直接，看不惯的事就要管，认定的朋友就要帮。规矩是死的，人是活的——你的江湖没有那么多条条框框，只有一个“义”字。", share:"我是侠客，路见不平一声吼，你呢？"},
+  sj: {name:"商贾", tag:"生财有道 · 八面玲珑", desc:"你对数字和机会天生敏感，别人眼里的麻烦，在你眼里都是买卖。会算账、会来事、会交朋友，走到哪儿都能把日子过得风生水起。", share:"我是商贾，生财有道，你呢？"},
+  cz: {name:"才子", tag:"诗酒风流 · 才华横溢", desc:"你骨子里住着个诗人，看什么都能看出美来。一句话、一个画面，到你嘴里就成了诗。别人拼的是力气，你拼的是才气。", share:"我是才子，出口成章，你呢？"},
+  sy: {name:"神医", tag:"悬壶济世 · 妙手仁心", desc:"你心细如发，最见不得身边人难受。别人只看到表面，你总能看到问题出在哪。靠谱、耐心、会照顾人——有你在，大家都安心。", share:"我是神医，妙手仁心，你呢？"},
+  gj: {name:"工匠", tag:"匠心独运 · 精益求精", desc:"你相信慢工出细活，别人图快，你图好。一件事做到极致，就是你的浪漫。你的作品里，藏着别人看不见的较真。", share:"我是工匠，慢工出细活，你呢？"}
+};
+var ARCH_ORDER = ["ys","jj","ms","xk","sj","cz","sy","gj"];
+var QUESTIONS = [
+{q:"周末难得空闲，你最想怎么过？", o:[
+{t:"独自去山里走走，听听风声", s:{ys:2,gj:1}},
+{t:"拉上朋友去运动，出汗才痛快", s:{jj:2,xk:1}},
+{t:"泡一壶茶，慢慢看书下棋", s:{ms:2,cz:1}},
+{t:"去集市逛逛，淘点好东西", s:{sj:2,sy:1}}]},
+{q:"朋友遇到难处来找你，你第一反应是？", o:[
+{t:"先听他说完，再帮他理清思路", s:{ms:2,sy:1}},
+{t:"二话不说，能帮的直接帮", s:{xk:2,jj:1}},
+{t:"帮他算算账，看看怎么最划算", s:{sj:2,ms:1}},
+{t:"先照顾好他的情绪和身体", s:{sy:2,ys:1}}]},
+{q:"如果穿越回古代，你最想拥有什么？", o:[
+{t:"一座深山小院，种花养鸟", s:{ys:2,gj:1}},
+{t:"一支能征善战的队伍", s:{jj:2,xk:1}},
+{t:"一间藏书万卷的书房", s:{cz:2,ms:1}},
+{t:"一家门庭若市的铺子", s:{sj:2,gj:1}}]},
+{q:"小组作业分工，你通常是？", o:[
+{t:"主动揽下最难的部分，带头冲", s:{jj:2,xk:1}},
+{t:"先做规划，谁做什么心里有数", s:{ms:2,sj:1}},
+{t:"负责把细节打磨到完美", s:{gj:2,sy:1}},
+{t:"负责写文案和汇报，讲得漂亮", s:{cz:2,ms:1}}]},
+{q:"熬夜的原因最可能是？", o:[
+{t:"追剧打游戏，快乐最重要", s:{xk:2,cz:1}},
+{t:"赶一个做到一半的手工或作品", s:{gj:2,ys:1}},
+{t:"算账盘点，想想怎么多赚点", s:{sj:2,jj:1}},
+{t:"灵感来了，爬起来写点东西", s:{cz:2,ms:1}}]},
+{q:"别人夸你，你最爱听哪句？", o:[
+{t:"“你这人靠谱，跟你合作放心”", s:{jj:2,xk:1}},
+{t:"“你脑子真好使，点子多”", s:{ms:2,cz:1}},
+{t:"“你手真巧，这都能做出来”", s:{gj:2,sy:1}},
+{t:"“你气质真好，像个文化人”", s:{cz:2,ys:1}}]},
+{q:"旅行你最看重什么？", o:[
+{t:"人少清净，能真正放松", s:{ys:2,sy:1}},
+{t:"边走边吃，走到哪吃到哪", s:{xk:2,sj:1}},
+{t:"去博物馆、古迹，长长见识", s:{cz:2,ms:1}},
+{t:"行程满满，每天都充实", s:{jj:2,gj:1}}]},
+{q:"遇到不讲理的人，你会？", o:[
+{t:"据理力争，绝不吃哑巴亏", s:{jj:2,xk:1}},
+{t:"冷静分析，找对方逻辑漏洞", s:{ms:2,cz:1}},
+{t:"懒得纠缠，转身走人", s:{ys:2,gj:1}},
+{t:"先稳住对方，再慢慢谈条件", s:{sj:2,ms:1}}]},
+{q:"你的房间或桌面通常是？", o:[
+{t:"东西不多，但每样都有位置", s:{gj:2,ys:1}},
+{t:"书和笔记堆得到处都是", s:{cz:2,ms:1}},
+{t:"乱中有序，自己找得到就行", s:{xk:2,jj:1}},
+{t:"经常收拾，见不得一点乱", s:{sy:2,gj:1}}]},
+{q:"如果只能带一样东西去荒岛，你选？", o:[
+{t:"一把趁手的刀", s:{xk:2,jj:1}},
+{t:"一套工具，能造出想要的", s:{gj:2,sj:1}},
+{t:"一本什么都能查到的书", s:{ms:2,cz:1}},
+{t:"一袋种子，种出吃的来", s:{ys:2,sy:1}}]},
+{q:"朋友聚会，你通常是？", o:[
+{t:"组织者，地点时间都你定", s:{jj:2,sj:1}},
+{t:"气氛担当，冷场了你来救", s:{xk:2,cz:1}},
+{t:"负责照顾大家，端茶倒水", s:{sy:2,ys:1}},
+{t:"负责点菜，专挑好吃的", s:{sj:2,sy:1}}]},
+{q:"哪种天气最合你心意？", o:[
+{t:"雨天，适合宅家看书听雨", s:{cz:2,ys:1}},
+{t:"晴天，适合出门撒欢", s:{xk:2,jj:1}},
+{t:"雪天，万籁俱寂最安静", s:{ys:2,gj:1}},
+{t:"阴天，不冷不热正好干活", s:{gj:2,sj:1}}]},
+{q:"你的存钱方式是？", o:[
+{t:"有目标就存，雷打不动", s:{jj:2,sj:1}},
+{t:"想存就存，花了再说", s:{xk:2,cz:1}},
+{t:"记账分析，每笔都清楚", s:{ms:2,sj:1}},
+{t:"存不存无所谓，开心最重要", s:{cz:2,ys:1}}]},
+{q:"学新东西时，你更喜欢？", o:[
+{t:"先搞懂原理，再动手", s:{ms:2,gj:1}},
+{t:"直接上手，边做边学", s:{gj:2,xk:1}},
+{t:"找个厉害的人带带我", s:{sy:2,jj:1}},
+{t:"看视频自学，节奏自己定", s:{cz:2,ys:1}}]},
+{q:"半夜饿了，你会？", o:[
+{t:"自己下厨做点热乎的", s:{gj:2,sy:1}},
+{t:"点外卖，方便最重要", s:{sj:2,xk:1}},
+{t:"忍一忍，睡着了就不饿了", s:{ys:2,ms:1}},
+{t:"翻出零食，边吃边追剧", s:{cz:2,jj:1}}]},
+{q:"哪种电影最对你胃口？", o:[
+{t:"武侠片，快意恩仇", s:{xk:2,jj:1}},
+{t:"悬疑片，烧脑才过瘾", s:{ms:2,cz:1}},
+{t:"文艺片，画面和台词都美", s:{cz:2,ys:1}},
+{t:"纪录片，真实又有料", s:{sy:2,gj:1}}]},
+{q:"有人找你借钱，你会？", o:[
+{t:"先问清楚用途，再决定", s:{ms:2,sj:1}},
+{t:"关系好就借，不废话", s:{xk:2,jj:1}},
+{t:"借可以，但要说好还的日子", s:{sj:2,ms:1}},
+{t:"装作没看到，躲过去", s:{ys:2,cz:1}}]},
+{q:"你最佩服哪种人？", o:[
+{t:"白手起家做成大事的", s:{sj:2,jj:1}},
+{t:"一身本事却深藏不露的", s:{xk:2,ys:1}},
+{t:"出口成章、才华横溢的", s:{cz:2,ms:1}},
+{t:"医术高明、救人无数的", s:{sy:2,gj:1}}]},
+{q:"早上起床第一件事是？", o:[
+{t:"先喝杯温水，养生式开局", s:{sy:2,ys:1}},
+{t:"看手机消息，别错过正事", s:{jj:2,sj:1}},
+{t:"锻炼身体，元气满满", s:{xk:2,gj:1}},
+{t:"先看看今天有没有赚钱的机会", s:{sj:2,ms:1}}]},
+{q:"如果开一家店，你想开？", o:[
+{t:"茶馆，客人来了慢慢聊", s:{ys:2,cz:1}},
+{t:"小吃摊，烟火气最足", s:{sj:2,xk:1}},
+{t:"书店，安静又有格调", s:{cz:2,ms:1}},
+{t:"手工坊，做的东西能卖钱", s:{gj:2,sj:1}}]},
+{q:"吵架之后，你通常？", o:[
+{t:"冷静下来再好好谈", s:{ms:2,sy:1}},
+{t:"先道歉，关系最重要", s:{sy:2,xk:1}},
+{t:"绝不低头，对就是对", s:{jj:2,gj:1}},
+{t:"自己消化，过几天就好了", s:{ys:2,cz:1}}]},
+{q:"你的手机壁纸或头像风格是？", o:[
+{t:"山水风景，清净淡雅", s:{ys:2,cz:1}},
+{t:"动漫游戏，热血好玩", s:{xk:2,jj:1}},
+{t:"简洁纯色，干净利落", s:{gj:2,ms:1}},
+{t:"财神招财，好运常来", s:{sj:2,sy:1}}]},
+{q:"哪种工作环境适合你？", o:[
+{t:"一个人安静打磨作品，没人打扰", s:{gj:2,ys:1}},
+{t:"团队作战，人多力量大", s:{jj:2,xk:1}},
+{t:"自由灵活，时间自己安排", s:{sj:2,cz:1}},
+{t:"能学到真本事的地方", s:{ms:2,sy:1}}]},
+{q:"收到一笔意外之财，你会？", o:[
+{t:"先存起来，以备不时之需", s:{sj:2,ms:1}},
+{t:"请朋友吃顿好的", s:{xk:2,cz:1}},
+{t:"买件心仪已久的东西", s:{gj:2,jj:1}},
+{t:"捐一部分出去，图个心安", s:{sy:2,ys:1}}]},
+{q:"你最擅长的“绝活”是？", o:[
+{t:"做饭，手艺人人夸", s:{gj:2,sy:1}},
+{t:"讲段子，走到哪笑到哪", s:{cz:2,xk:1}},
+{t:"记性好，过目不忘", s:{ms:2,jj:1}},
+{t:"方向感强，从不迷路", s:{xk:2,ys:1}}]},
+{q:"遇到选择困难时，你会？", o:[
+{t:"列个表，优缺点一目了然", s:{ms:2,sj:1}},
+{t:"问身边人，听听大家意见", s:{sy:2,cz:1}},
+{t:"凭直觉，跟着感觉走", s:{xk:2,jj:1}},
+{t:"干脆拖一拖，等等再说", s:{ys:2,gj:1}}]},
+{q:"你的理想生活是？", o:[
+{t:"采菊东篱下，悠然见南山", s:{ys:2,cz:1}},
+{t:"仗剑走天涯，路见不平拔刀相助", s:{xk:2,jj:1}},
+{t:"功成名就，青史留名", s:{jj:2,ms:1}},
+{t:"衣食无忧，家人安康", s:{sy:2,sj:1}}]},
+{q:"朋友失恋了，你会怎么安慰？", o:[
+{t:"煲一碗热汤，暖暖他的胃", s:{sy:2,sj:1}},
+{t:"认真分析，帮他看清问题", s:{ms:2,sy:1}},
+{t:"陪他聊一整晚，不催不劝", s:{cz:2,ys:1}},
+{t:"拉他去运动，出汗就好了", s:{jj:2,gj:1}}]},
+{q:"哪句话最像你的人生信条？", o:[
+{t:"“大隐隐于市”", s:{ys:2,ms:1}},
+{t:"“狭路相逢勇者胜”", s:{jj:2,xk:1}},
+{t:"“运筹帷幄之中，决胜千里之外”", s:{ms:2,cz:1}},
+{t:"“一分耕耘，一分收获”", s:{gj:2,sy:1}}]},
+{q:"如果给自己起个古代外号，你希望是？", o:[
+{t:"“山中客”", s:{ys:2,cz:1}},
+{t:"“常胜将军”", s:{jj:2,sj:1}},
+{t:"“神机妙算”", s:{ms:2,gj:1}},
+{t:"“杏林圣手”", s:{sy:2,xk:1}}]}
+];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的搞钱天赋 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#edf4ee;color:#1d2b22;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#ffffff;border:1px solid #d8e6da;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(20,60,35,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #b8860b;color:#b8860b;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#0e7a4d;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#42584a;margin-bottom:16px}
+.meta{font-size:13px;color:#8aa093;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#0e7a4d;color:#fff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#0e7a4d;border:1.5px solid #0e7a4d}
+.note{font-size:12px;color:#9db3a5;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#8aa093;margin-bottom:8px}
+.progress{height:8px;background:#d8e6da;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#0e7a4d,#c9a227);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #d5e5d8;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#1d2b22;cursor:pointer}
+.opt:active{border-color:#0e7a4d;background:#f0f8f2}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#dff0e6;color:#0e7a4d;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#8aa093;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:40px;color:#0e7a4d;letter-spacing:2px;margin-bottom:10px}
+.rtag{display:inline-block;background:#e2f2e8;color:#0b5c39;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#42584a;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #c9a227;background:#fdf8e7;border-radius:10px;padding:13px 12px;font-size:15px;color:#7a6210;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#8aa093;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:76px;font-size:13px;color:#42584a;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#e4efe6;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#0e7a4d,#c9a227);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#8aa093;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#0e7a4d;margin:16px 0 4px}
+.divider{height:1px;background:#d8e6da;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的搞钱天赋</h1>
+      <p class="sub">30 道日常小题，测测你的搞钱天赋点在哪——是稳健守财、风口猎手，还是天生的副业达人？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的搞钱天赋是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么搞钱体质</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {
+  wj: {name:"稳健守财型", tag:"不求暴富 · 但求稳稳的幸福", desc:"你是朋友圈里最让人放心的理财选手：不追涨杀跌，不听风就是雨。钱在你手里，每一分都有安排。慢就是快，稳就是赢。", share:"我是稳健守财型，稳稳的幸福，你呢？"},
+  fk: {name:"风口猎手", tag:"哪里有风口 · 哪里就有我", desc:"你的嗅觉比雷达还灵，新平台、新玩法、新机会，你总是第一批发现的人。别人还在观望，你已经上车了。胆大心细，是你的天赋。", share:"我是风口猎手，专抓下一个机会，你呢？"},
+  fy: {name:"副业达人", tag:"主业是底气 · 副业是底牌", desc:"你从不把鸡蛋放在一个篮子里。主业稳稳拿着，副业悄悄开花。别人下班是结束，你下班才是第二份事业的开始。", share:"我是副业达人，主业副业两开花，你呢？"},
+  tp: {name:"谈判高手", tag:"会谈价的人 · 赚的都是信息差", desc:"你天生会谈判：该争取的一分不让，该放手的时候绝不纠缠。别人觉得谈钱伤感情，你觉得谈清楚了才长久。一张嘴，就是生产力。", share:"我是谈判高手，谈价就是赚钱，你呢？"},
+  nr: {name:"内容创作者", tag:"靠内容吃饭 · 流量就是钞票", desc:"你有一双发现热点的眼睛和一颗停不下来的创作心。别人刷视频，你研究视频；别人追热点，你制造热点。内容是你的资产，粉丝是你的底气。", share:"我是内容创作者，靠热爱赚钱，你呢？"},
+  jd: {name:"精打细算型", tag:"一分钱掰成两半花 · 省到就是赚到", desc:"你是行走的省钱教科书：满减、优惠券、比价，没有你薅不到的羊毛。别人觉得抠，你觉得这叫会过日子。省下的每一分，都是赚到的。", share:"我是精打细算型，省到就是赚到，你呢？"},
+  tz: {name:"投资玩家", tag:"让钱生钱 · 睡后收入", desc:"你相信钱要流动起来才有生命。研究、分散、长期持有，是你的三板斧。别人为工资焦虑，你在搭建自己的“印钞机”。", share:"我是投资玩家，让钱为我打工，你呢？"},
+  cy: {name:"创业家", tag:"不满足于打工 · 要做自己的事业", desc:"你心里一直装着一个“自己的事业”。别人求安稳，你求折腾；别人怕风险，你怕一眼看到头的人生。折腾，就是你的出厂设置。", share:"我是创业家，要做自己的事业，你呢？"}
+};
+var ARCH_ORDER = ["wj","fk","fy","tp","nr","jd","tz","cy"];
+var QUESTIONS = [
+{q:"发工资那天，你第一件事是？", o:[
+{t:"先存一笔固定金额，雷打不动", s:{wj:2,tz:1}},
+{t:"看看最近有什么新机会能投", s:{fk:2,tz:1}},
+{t:"盘算这个月副业能多赚多少", s:{fy:2,wj:1}},
+{t:"打开记账本，规划这个月每一分钱", s:{jd:2,wj:1}}]},
+{q:"朋友说有个“稳赚不赔”的项目，你会？", o:[
+{t:"让他先说清楚条件，算算风险再说", s:{tp:2,tz:1}},
+{t:"眼睛一亮，先了解再说", s:{fk:2,cy:1}},
+{t:"问能不能顺便带上我一起干", s:{fy:2,fk:1}},
+{t:"直接拒绝，天上不会掉馅饼", s:{jd:2,wj:1}}]},
+{q:"你的副业或赚钱想法通常是？", o:[
+{t:"下班后做点小生意，积少成多", s:{fy:2,wj:1}},
+{t:"拍视频写文章，慢慢攒粉丝", s:{nr:2,fy:1}},
+{t:"研究新平台新风口，先人一步", s:{fk:2,nr:1}},
+{t:"先把主业做精，再谈副业", s:{cy:2,wj:1}}]},
+{q:"买东西时，你最在意什么？", o:[
+{t:"性价比，能省则省，能砍则砍", s:{jd:2,tp:1}},
+{t:"品质，贵点但耐用", s:{wj:2,jd:1}},
+{t:"能不能转手卖掉或保值", s:{tz:2,fk:1}},
+{t:"适不适合拍成内容分享", s:{nr:2,fy:1}}]},
+{q:"别人找你砍价，你什么感觉？", o:[
+{t:"享受谈判，砍下来很有成就感", s:{tp:2,jd:1}},
+{t:"不擅长砍价，但我嗅觉灵", s:{fk:2,nr:1}},
+{t:"先查查行情，心里有底再谈", s:{fk:2,tp:1}},
+{t:"觉得麻烦，宁愿不买", s:{jd:2,fy:1}}]},
+{q:"如果有一笔闲钱，你会？", o:[
+{t:"存银行或买稳健理财", s:{wj:2,tz:1}},
+{t:"分散投几个看好的方向", s:{tz:2,fk:1}},
+{t:"拿去进货摆摊试试", s:{cy:2,fy:1}},
+{t:"买设备，为创业做准备", s:{cy:2,nr:1}}]},
+{q:"你的记账习惯是？", o:[
+{t:"每天都记，一笔不落", s:{jd:2,wj:1}},
+{t:"大额砍价，小额随缘", s:{tp:2,jd:1}},
+{t:"不记账，钱够花就行", s:{fk:2,nr:1}},
+{t:"用 App 自动记账，顺便看看理财收益", s:{tz:2,jd:1}}]},
+{q:"看到别人靠副业月入过万，你会？", o:[
+{t:"研究他是怎么做到的", s:{fk:2,fy:1}},
+{t:"我也行，马上开始行动", s:{cy:2,fy:1}},
+{t:"羡慕，回去研究他的投资方法", s:{tz:2,wj:1}},
+{t:"怀疑真实性，先谈谈看再说", s:{tp:2,jd:1}}]},
+{q:"你最擅长的赚钱方式是？", o:[
+{t:"靠手艺或技能接单", s:{fy:2,nr:1}},
+{t:"靠信息差低买高卖", s:{tp:2,fk:1}},
+{t:"靠内容吸引粉丝变现", s:{nr:2,cy:1}},
+{t:"靠耐心持有等升值", s:{tz:2,wj:1}}]},
+{q:"大促的时候，你是？", o:[
+{t:"提前列清单，只买需要的", s:{jd:2,wj:1}},
+{t:"研究满减规则，薅到最大羊毛", s:{tp:2,jd:1}},
+{t:"忍住不买，把钱留着干大事", s:{cy:2,wj:1}},
+{t:"顺手拍个开箱视频，还能涨粉", s:{nr:2,fy:1}}]},
+{q:"你的时间大多花在哪？", o:[
+{t:"主业加学习，提升自己", s:{wj:2,tz:1}},
+{t:"琢磨新项目，停不下来", s:{cy:2,fk:1}},
+{t:"做内容、回粉丝", s:{nr:2,fy:1}},
+{t:"到处比价、找优惠", s:{jd:2,tp:1}}]},
+{q:"有人想跟你合伙做生意，你会？", o:[
+{t:"先算账，权责分清再谈", s:{tp:2,wj:1}},
+{t:"看人，人靠谱就干", s:{cy:2,fk:1}},
+{t:"先小规模试试水", s:{fy:2,tz:1}},
+{t:"婉拒，合伙容易伤感情还费钱", s:{jd:2,wj:1}}]},
+{q:"你的理财风格是？", o:[
+{t:"定期定额，雷打不动", s:{wj:2,tz:1}},
+{t:"看准机会就重仓", s:{fk:2,tz:1}},
+{t:"只买自己懂的东西", s:{tz:2,wj:1}},
+{t:"不理财，先攒钱干自己的事", s:{cy:2,jd:1}}]},
+{q:"朋友圈有人晒收益截图，你会？", o:[
+{t:"点开看看，研究他的方法", s:{fk:2,nr:1}},
+{t:"默默记下，回去自己试", s:{fy:2,tz:1}},
+{t:"一笑而过，都是套路", s:{tp:2,jd:1}},
+{t:"也想晒，正在攒值得晒的成绩", s:{nr:2,wj:1}}]},
+{q:"你怎么看“睡后收入”？", o:[
+{t:"终极目标，正在搭建", s:{tz:2,cy:1}},
+{t:"靠副业和内容，慢慢实现", s:{nr:2,fy:1}},
+{t:"先把本金攒够再说", s:{wj:2,jd:1}},
+{t:"听听就好，哪有那么容易", s:{jd:2,wj:1}}]},
+{q:"遇到推销，你的第一反应？", o:[
+{t:"礼貌拒绝，不需要的坚决不买", s:{jd:2,wj:1}},
+{t:"听听看，顺便探探对方底价", s:{tp:2,fk:1}},
+{t:"反向砍价，砍到骨折", s:{tp:2,jd:1}},
+{t:"顺便聊聊，看看能不能合作", s:{cy:2,nr:1}}]},
+{q:"你买过最值的东西是？", o:[
+{t:"一门技能课，早就回本了", s:{fy:2,tz:1}},
+{t:"一个好工具，效率翻倍", s:{cy:2,nr:1}},
+{t:"一只稳稳赚钱的基金", s:{tz:2,wj:1}},
+{t:"打折抢到的好物，省了一大笔", s:{jd:2,tp:1}}]},
+{q:"如果明天不用上班，你会？", o:[
+{t:"全力做自己的副业", s:{fy:2,cy:1}},
+{t:"专心做内容，当全职博主", s:{nr:2,fk:1}},
+{t:"先睡个好觉，明天继续稳稳赚钱", s:{wj:2,jd:1}},
+{t:"研究投资，让钱自己工作", s:{tz:2,fk:1}}]},
+{q:"你的消费观是？", o:[
+{t:"该省省，该花花", s:{jd:2,wj:1}},
+{t:"钱是赚出来的，不是省出来的", s:{cy:2,fk:1}},
+{t:"买能增值的东西，不买消耗品", s:{tz:2,jd:1}},
+{t:"快乐最重要，喜欢就买", s:{nr:2,fy:1}}]},
+{q:"有人请你帮忙带货，你会？", o:[
+{t:"先试用，好用才推", s:{nr:2,tp:1}},
+{t:"谈好佣金再说", s:{tp:2,nr:1}},
+{t:"看产品，合适就接", s:{fy:2,cy:1}},
+{t:"不接，怕伤了口碑", s:{wj:2,jd:1}}]},
+{q:"你的手机里最多的 App 是？", o:[
+{t:"理财或银行类", s:{tz:2,wj:1}},
+{t:"短视频或创作类", s:{nr:2,fk:1}},
+{t:"砍价神器", s:{tp:2,jd:1}},
+{t:"办公或学习类，提升技能好接单", s:{fy:2,wj:1}}]},
+{q:"哪句话最像你的赚钱观？", o:[
+{t:"“稳稳的幸福”", s:{wj:2,tz:1}},
+{t:"“风口之上，猪都能飞”", s:{fk:2,cy:1}},
+{t:"“多一份副业，多一份底气”", s:{fy:2,wj:1}},
+{t:"“省到就是赚到”", s:{jd:2,tp:1}}]},
+{q:"投资亏了钱，你会？", o:[
+{t:"冷静复盘，总结教训", s:{tz:2,wj:1}},
+{t:"赶紧止损，换个方向", s:{fk:2,tp:1}},
+{t:"长期持有，等它涨回来", s:{wj:2,tz:1}},
+{t:"再也不碰了，老实存钱", s:{jd:2,fy:1}}]},
+{q:"你的梦想生活是？", o:[
+{t:"财务自由，环游世界", s:{tz:2,cy:1}},
+{t:"有自己的小事业，时间自由", s:{cy:2,nr:1}},
+{t:"稳定安稳，花钱有数", s:{jd:2,wj:1}},
+{t:"粉丝百万，靠热爱赚钱", s:{nr:2,fk:1}}]},
+{q:"别人夸你“会过日子”，你什么感觉？", o:[
+{t:"挺得意的，这是本事", s:{jd:2,wj:1}},
+{t:"还行吧，我更想被夸会赚钱", s:{cy:2,fk:1}},
+{t:"过日子是基本功，赚钱才是目标", s:{tz:2,fy:1}},
+{t:"会过日子，也会谈价", s:{tp:2,nr:1}}]},
+{q:"遇到限时优惠，你会？", o:[
+{t:"先比价，再跟客服砍一刀", s:{tp:2,jd:1}},
+{t:"果断下单，手慢无", s:{fk:2,cy:1}},
+{t:"分享给朋友，一起薅", s:{fy:2,nr:1}},
+{t:"不为所动，不需要就不买", s:{wj:2,tz:1}}]},
+{q:"你最佩服的赚钱榜样是？", o:[
+{t:"白手起家的创业者", s:{cy:2,fk:1}},
+{t:"靠内容火出圈的博主", s:{nr:2,fy:1}},
+{t:"稳健复利的投资大师", s:{tz:2,wj:1}},
+{t:"谈判省钱两手抓的达人", s:{tp:2,jd:1}}]},
+{q:"如果让你带一个赚钱项目，你会选？", o:[
+{t:"线上副业，轻资产启动", s:{fy:2,nr:1}},
+{t:"实体小店，烟火气赚钱", s:{cy:2,tp:1}},
+{t:"内容账号，长期主义", s:{nr:2,fk:1}},
+{t:"基金定投，省心省力", s:{tz:2,wj:1}}]},
+{q:"你的钱包或支付 App 里常备多少“救命钱”？", o:[
+{t:"至少够三个月开销", s:{wj:2,jd:1}},
+{t:"够一个月就行，剩下的都投出去", s:{tz:2,fk:1}},
+{t:"没多少，赚多少花多少", s:{fk:2,nr:1}},
+{t:"随用随赚，副业就是底气", s:{fy:2,cy:1}}]},
+{q:"给五年后的自己一句话？", o:[
+{t:"“稳住，你已经财务自由了”", s:{wj:2,tz:1}},
+{t:"“抓住风口，起飞！”", s:{fk:2,cy:1}},
+{t:"“副业已成主业，恭喜你”", s:{fy:2,nr:1}},
+{t:"“靠内容吃饭，越活越自在”", s:{nr:2,jd:1}}]}
+];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>
