@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>智商测试 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#0d1b2e;color:#1a2a44;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fffdf6;border:1px solid #d4af37;border-radius:18px;padding:26px 20px;box-shadow:0 4px 24px rgba(0,0,0,.35)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #c9a227;color:#a8842a;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#16263f;letter-spacing:4px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#4a5a73;margin-bottom:16px}
+.meta{font-size:13px;color:#8a97a8;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#16263f;color:#f5d76e;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#16263f;border:1.5px solid #16263f}
+.note{font-size:12px;color:#8a97a8;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#8fa0b5;margin-bottom:8px}
+.progress{height:8px;background:#22344f;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#c9a227,#f5d76e);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #d8d2c0;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#1a2a44;cursor:pointer}
+.opt:active{border-color:#c9a227;background:#fdf8e7}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#f3e8c8;color:#8a6d1f;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#8a97a8;letter-spacing:2px;margin-bottom:8px}
+.rscore{font-family:"Songti SC","STSong",serif;font-size:54px;color:#16263f;letter-spacing:2px;line-height:1.1}
+.riq{font-size:17px;color:#a8842a;font-weight:bold;margin:6px 0 2px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:34px;color:#16263f;letter-spacing:3px;margin-bottom:10px}
+.rtag{display:inline-block;background:#f3e2c7;color:#8a6d1f;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#4a5a73;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #c9a86a;background:#fdf8ec;border-radius:10px;padding:13px 12px;font-size:15px;color:#7a5a1d;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#8a97a8;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:64px;font-size:13px;color:#4a5a73;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#ece5cf;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#c9a227,#f5d76e);border-radius:4px}
+.bpct{width:52px;font-size:12px;color:#8a97a8;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#a8842a;margin:16px 0 4px}
+.divider{height:1px;background:#e8dcc3;margin:18px 0}
+.disclaimer{font-size:13px;line-height:1.7;color:#8a6d1f;background:#fdf8ec;border:1px solid #e8d9ae;border-radius:10px;padding:12px;margin-bottom:8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">脑力测试</div>
+      <h1>智商测试</h1>
+      <p class="sub">40 道原创推理题：数字规律、字母序列、语言类比、逻辑推理、图形规律——测测你的大脑转得有多快。</p>
+      <div class="meta">40 道题 · 约 5 分钟 · 每题只有 1 个正确答案</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>选出唯一正确的答案</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的得分</div>
+      <div id="rscore" class="rscore"></div>
+      <div id="riq" class="riq"></div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">分项得分</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="disclaimer">本测试为娱乐性质，非专业智商测评，结果仅供参考，不能作为智商诊断依据。题目为原创推理题，与任何机构的正式测评无关。</p>
+      <p class="hint">截图分享给朋友，比比谁的脑子转得快</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var CATS = {
+  num: {name:"数字推理", total:8},
+  letter: {name:"字母推理", total:4},
+  analogy: {name:"语言类比", total:6},
+  odd: {name:"找不同", total:6},
+  logic: {name:"逻辑推理", total:6},
+  symbol: {name:"图形规律", total:6},
+  mixed: {name:"混合推理", total:4}
+};
+var CAT_ORDER = ["num","letter","analogy","odd","logic","symbol","mixed"];
+var BANDS = [
+  {min:0, max:9, iq:"70–85", name:"大脑正在热身", tag:"慢慢来，脑子需要预热", desc:"这次分数不高，别灰心——可能是你太久没做这种题了，大脑还没进入状态。多玩几轮推理题，分数会慢慢上去的。", share:"我测了智商，大脑还在热身，你来试试？"},
+  {min:10, max:16, iq:"85–100", name:"思路清晰小能手", tag:"日常难题难不倒你", desc:"你的推理能力在平均水平线上，日常工作学习里的小难题基本难不倒你。遇到复杂一点的规律题，耐心一点就能解开。", share:"我测了智商，思路清晰小能手，你来试试？"},
+  {min:17, max:23, iq:"100–112", name:"逻辑在线", tag:"推理能力高于平均水平", desc:"你的逻辑思维明显在线，大多数人卡住的规律题，你都能找到突破口。再练练速度，你就是朋友圈里的推理担当。", share:"我测了智商，逻辑在线，你来试试？"},
+  {min:24, max:29, iq:"112–122", name:"大脑高速运转", tag:"多数人要仰望的水平", desc:"你的大脑转得飞快，数字、字母、图形的规律在你眼里基本无处遁形。这个分数已经超过了大多数人，值得骄傲一下。", share:"我测了智商，大脑高速运转，你来试试？"},
+  {min:30, max:35, iq:"122–132", name:"高智商选手", tag:"人群中的佼佼者", desc:"这个分数相当了不起。你的推理能力属于人群中的前列，复杂规律一眼就能看穿，逻辑推理几乎不出错。朋友遇到难题，第一时间就会想到你。", share:"我测了智商，是高智商选手，你来试试？"},
+  {min:36, max:40, iq:"132+", name:"天才级大脑", tag:"顶尖水准，恐怖如斯", desc:"满分附近的成绩，你的大脑简直是台精密仪器。数字、字母、逻辑、图形全部拿下，这种水平在人群中凤毛麟角。请收下我的膝盖。", share:"我测了智商，天才级大脑，你来试试？"}
+];
+var QUESTIONS = [
+{q:"2，4，8，16，32，？下一个数字是？", cat:"num", o:[
+{t:"48", c:false},
+{t:"64", c:true},
+{t:"62", c:false},
+{t:"40", c:false}]},
+{q:"3，6，11，18，27，？下一个数字是？", cat:"num", o:[
+{t:"38", c:true},
+{t:"36", c:false},
+{t:"40", c:false},
+{t:"34", c:false}]},
+{q:"1，1，2，3，5，8，13，？下一个数字是？", cat:"num", o:[
+{t:"20", c:false},
+{t:"18", c:false},
+{t:"21", c:true},
+{t:"22", c:false}]},
+{q:"100，90，81，73，66，？下一个数字是？", cat:"num", o:[
+{t:"59", c:false},
+{t:"61", c:false},
+{t:"58", c:false},
+{t:"60", c:true}]},
+{q:"1，4，9，16，25，？下一个数字是？", cat:"num", o:[
+{t:"30", c:false},
+{t:"35", c:false},
+{t:"32", c:false},
+{t:"36", c:true}]},
+{q:"2，3，5，7，11，13，？下一个数字是？", cat:"num", o:[
+{t:"15", c:false},
+{t:"19", c:false},
+{t:"17", c:true},
+{t:"14", c:false}]},
+{q:"1，8，27，64，125，？下一个数字是？", cat:"num", o:[
+{t:"216", c:true},
+{t:"200", c:false},
+{t:"180", c:false},
+{t:"256", c:false}]},
+{q:"1，10，2，9，3，8，？下一个数字是？", cat:"num", o:[
+{t:"7", c:false},
+{t:"5", c:false},
+{t:"6", c:false},
+{t:"4", c:true}]},
+{q:"A，C，F，J，O，？下一个字母是？", cat:"letter", o:[
+{t:"S", c:false},
+{t:"T", c:false},
+{t:"U", c:true},
+{t:"V", c:false}]},
+{q:"D，H，L，P，T，？下一个字母是？", cat:"letter", o:[
+{t:"W", c:false},
+{t:"X", c:true},
+{t:"Y", c:false},
+{t:"Z", c:false}]},
+{q:"Z，X，U，Q，L，？下一个字母是？", cat:"letter", o:[
+{t:"G", c:false},
+{t:"E", c:false},
+{t:"F", c:true},
+{t:"H", c:false}]},
+{q:"E，G，J，M，Q，？下一个字母是？", cat:"letter", o:[
+{t:"V", c:false},
+{t:"W", c:true},
+{t:"X", c:false},
+{t:"U", c:false}]},
+{q:"书 : 阅读 = 钢琴 : ？", cat:"analogy", o:[
+{t:"演奏", c:true},
+{t:"音乐", c:false},
+{t:"乐器", c:false},
+{t:"唱歌", c:false}]},
+{q:"鸟 : 飞 = 鱼 : ？", cat:"analogy", o:[
+{t:"水", c:false},
+{t:"鳞", c:false},
+{t:"游", c:true},
+{t:"潜", c:false}]},
+{q:"医生 : 医院 = 教师 : ？", cat:"analogy", o:[
+{t:"学生", c:false},
+{t:"教室", c:false},
+{t:"书本", c:false},
+{t:"学校", c:true}]},
+{q:"火 : 热 = 冰 : ？", cat:"analogy", o:[
+{t:"水", c:false},
+{t:"白", c:false},
+{t:"硬", c:false},
+{t:"冷", c:true}]},
+{q:"蜜蜂 : 蜂蜜 = 奶牛 : ？", cat:"analogy", o:[
+{t:"草", c:false},
+{t:"牛奶", c:true},
+{t:"牛角", c:false},
+{t:"牧场", c:false}]},
+{q:"种子 : 植物 = 鸡蛋 : ？", cat:"analogy", o:[
+{t:"蛋壳", c:false},
+{t:"蛋白", c:false},
+{t:"小鸡", c:true},
+{t:"鸡窝", c:false}]},
+{q:"下面哪一个与其他三个不同类？", cat:"odd", o:[
+{t:"苹果", c:false},
+{t:"香蕉", c:false},
+{t:"橙子", c:false},
+{t:"土豆", c:true}]},
+{q:"2，4，6，9，哪一个与其他三个不同？", cat:"odd", o:[
+{t:"9", c:true},
+{t:"2", c:false},
+{t:"4", c:false},
+{t:"6", c:false}]},
+{q:"猫、狗、兔子、金鱼，哪一个与其他三个不同类？", cat:"odd", o:[
+{t:"猫", c:false},
+{t:"金鱼", c:true},
+{t:"狗", c:false},
+{t:"兔子", c:false}]},
+{q:"春天、夏天、秋天、春节，哪一个与其他三个不同类？", cat:"odd", o:[
+{t:"春天", c:false},
+{t:"夏天", c:false},
+{t:"春节", c:true},
+{t:"秋天", c:false}]},
+{q:"3，5，7，10，哪一个与其他三个不同？", cat:"odd", o:[
+{t:"10", c:true},
+{t:"3", c:false},
+{t:"5", c:false},
+{t:"7", c:false}]},
+{q:"红、黄、蓝、甜，哪一个与其他三个不同类？", cat:"odd", o:[
+{t:"红", c:false},
+{t:"黄", c:false},
+{t:"蓝", c:false},
+{t:"甜", c:true}]},
+{q:"所有的猫都会爬树。小花是一只猫。那么，小花——", cat:"logic", o:[
+{t:"会爬树", c:true},
+{t:"不会爬树", c:false},
+{t:"喜欢吃鱼", c:false},
+{t:"住在树上", c:false}]},
+{q:"小明今年 10 岁，爸爸比小明大 26 岁。5 年后爸爸多少岁？", cat:"logic", o:[
+{t:"36 岁", c:false},
+{t:"40 岁", c:false},
+{t:"41 岁", c:true},
+{t:"46 岁", c:false}]},
+{q:"一个笼子里有鸡和兔子共 10 只，脚一共 28 只。鸡有几只？", cat:"logic", o:[
+{t:"6 只", c:true},
+{t:"4 只", c:false},
+{t:"5 只", c:false},
+{t:"7 只", c:false}]},
+{q:"如果今天是星期三，10 天后是星期几？", cat:"logic", o:[
+{t:"星期四", c:false},
+{t:"星期五", c:false},
+{t:"星期六", c:true},
+{t:"星期日", c:false}]},
+{q:"一本书 120 页，小红第一天看了 30 页，第二天看了剩下页数的 1/3。第二天看了多少页？", cat:"logic", o:[
+{t:"20 页", c:false},
+{t:"30 页", c:true},
+{t:"40 页", c:false},
+{t:"60 页", c:false}]},
+{q:"甲比乙高，乙比丙高，丙比丁高。这四个人中谁最矮？", cat:"logic", o:[
+{t:"甲", c:false},
+{t:"乙", c:false},
+{t:"丙", c:false},
+{t:"丁", c:true}]},
+{q:"△，□，△，□，△，？下一个图形是？", cat:"symbol", o:[
+{t:"△", c:false},
+{t:"□", c:true},
+{t:"○", c:false},
+{t:"☆", c:false}]},
+{q:"☆，☆☆，☆☆☆，☆☆☆☆，？下一个是？", cat:"symbol", o:[
+{t:"☆☆☆☆☆", c:true},
+{t:"☆☆☆☆", c:false},
+{t:"☆☆☆☆☆☆", c:false},
+{t:"☆☆", c:false}]},
+{q:"●○，●●○，●●●○，？下一个是？", cat:"symbol", o:[
+{t:"●●●●○", c:true},
+{t:"●●●○○", c:false},
+{t:"●●●●●○", c:false},
+{t:"●●●○", c:false}]},
+{q:"△□○，□○△，○△□，？下一个是？", cat:"symbol", o:[
+{t:"□○△", c:false},
+{t:"○△□", c:false},
+{t:"△□○", c:true},
+{t:"△○□", c:false}]},
+{q:"○○，△△，○○○，△△△，○○○○，？下一个是？", cat:"symbol", o:[
+{t:"○○○○○", c:false},
+{t:"△△△", c:false},
+{t:"△△△△", c:true},
+{t:"○○○○", c:false}]},
+{q:"▲▼▲，▼▲▼，▲▼▲，？下一个是？", cat:"symbol", o:[
+{t:"▲▼▲", c:false},
+{t:"▼▲▼", c:true},
+{t:"▲▲▼", c:false},
+{t:"▼▼▲", c:false}]},
+{q:"1A，2B，3C，4D，？下一个是？", cat:"mixed", o:[
+{t:"5E", c:true},
+{t:"5F", c:false},
+{t:"6E", c:false},
+{t:"4E", c:false}]},
+{q:"A1，B2，C4，D8，？下一个是？", cat:"mixed", o:[
+{t:"E10", c:false},
+{t:"F16", c:false},
+{t:"E32", c:false},
+{t:"E16", c:true}]},
+{q:"数字 3、6、9、12 分别对应字母 C、F、I、L，那么数字 15 对应哪个字母？", cat:"mixed", o:[
+{t:"M", c:false},
+{t:"N", c:false},
+{t:"O", c:true},
+{t:"P", c:false}]},
+{q:"红1，蓝2，红3，蓝4，？下一个是？", cat:"mixed", o:[
+{t:"蓝5", c:false},
+{t:"红6", c:false},
+{t:"蓝6", c:false},
+{t:"红5", c:true}]}
+];
+var idx = 0;
+var score = 0;
+var catScore = {};
+function resetAll(){
+  idx = 0;
+  score = 0;
+  CAT_ORDER.forEach(function(k){ catScore[k] = 0; });
+}
+resetAll();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  resetAll();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt, q.cat); };
+    box.appendChild(b);
+  });
+}
+function answer(opt, cat){
+  if(opt.c){ score++; catScore[cat]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function bandFor(s){
+  for(var i=0;i<BANDS.length;i++){
+    if(s >= BANDS[i].min && s <= BANDS[i].max){ return BANDS[i]; }
+  }
+  return BANDS[0];
+}
+function showResult(){
+  var b = bandFor(score);
+  $("rscore").textContent = score + " / 40";
+  $("riq").textContent = "估算智商 " + b.iq;
+  $("rname").textContent = b.name;
+  $("rtag").textContent = b.tag;
+  $("rdesc").textContent = b.desc;
+  $("rshare").textContent = "“" + b.share + "”";
+  var html = "";
+  CAT_ORDER.forEach(function(k){
+    var got = catScore[k];
+    var tot = CATS[k].total;
+    var pct = Math.round(got / tot * 100);
+    html += '<div class="brow"><span class="blabel">' + CATS[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + got + "/" + tot + '</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>
