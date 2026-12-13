@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的宿舍人设 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#e8f0e4;color:#26301f;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fdfff8;border:1px solid #d3e0c8;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(0,0,0,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #6a9e4f;color:#6a9e4f;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#4a7c3a;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#55663f;margin-bottom:16px}
+.meta{font-size:13px;color:#8a9a7a;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#4a7c3a;color:#ffffff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#4a7c3a;border:1.5px solid #4a7c3a}
+.note{font-size:12px;color:#8a9a7a;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#8a9a7a;margin-bottom:8px}
+.progress{height:8px;background:#d8e4cd;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#4a7c3a,#7cb342);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#ffffff;border:1.5px solid #c8d8b8;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#26301f;cursor:pointer}
+.opt:active{border-color:#4a7c3a;background:#f0f7e8}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#eef4e6;color:#4a7c3a;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#8a9a7a;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:30px;color:#4a7c3a;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#e4efdb;color:#3d662e;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#55663f;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #a8c48f;background:#f4f9ec;border-radius:10px;padding:13px 12px;font-size:15px;color:#4a6b35;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#8a9a7a;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:94px;font-size:13px;color:#55663f;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#e6efdc;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#4a7c3a,#7cb342);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#8a9a7a;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#4a7c3a;margin:16px 0 4px}
+.divider{height:1px;background:#d3e0c8;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的宿舍人设</h1>
+      <p class="sub">30 道宿舍小题，测测你在宿舍里是哪种人——熬夜冠军、外卖代言人，还是隐形人？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的宿舍人设是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {"ay": {"name": "熬夜冠军", "tag": "夜越深越精神 · 熬夜之王", "desc": "夜越深，你越精神。熄灯后的宿舍才是你的主场，别人睡了，你的故事才刚开始。你的黑眼圈，是熬夜冠军的勋章。", "share": "我是熬夜冠军，夜越深越精神，你呢？"}, "wm": {"name": "外卖代言人", "tag": "外卖点单王 · 干饭人", "desc": "你的外卖软件比课表还熟。哪家好吃、哪家快、哪家有优惠，你如数家珍。干饭人，干饭魂，干饭就是人上人。", "share": "我是外卖代言人，干饭第一名，你呢？"}, "ws": {"name": "卫生委员", "tag": "洁癖本癖 · 宿舍整洁担当", "desc": "你对干净有种执念。桌面不能乱、地面不能脏，宿舍的整洁全靠你一个人撑着。别人眼里的洁癖，在你这里是基本修养。", "share": "我是卫生委员，洁癖本癖，你呢？"}, "qg": {"name": "深夜情感导师", "tag": "深夜树洞 · 情感导师", "desc": "熄灯后的夜聊，你是永远的主角。室友失恋了、迷茫了，第一个想到的就是你。你的一句话，能让人安心一整晚。深夜树洞，非你莫属。", "share": "我是深夜情感导师，深夜树洞，你呢？"}, "xx": {"name": "学习委员", "tag": "卷王本王 · 图书馆常客", "desc": "你就是行走的卷王。图书馆开门你就到，闭馆你才走。别人还在玩，你已经在复习下一章。卷不可怕，可怕的是你卷得还很快乐。", "share": "我是学习委员，卷王本王，你呢？"}, "my": {"name": "摸鱼大师", "tag": "摸鱼艺术家 · 快乐至上", "desc": "你深谙摸鱼的艺术：该躺平就躺平，该快乐就快乐。别人内卷，你养生。人生苦短，及时行乐才是正经事。", "share": "我是摸鱼大师，摸鱼艺术家，你呢？"}, "sn": {"name": "社牛", "tag": "社交恐怖分子 · 人见人爱", "desc": "你就是宿舍的社交中心。认识你三天，就能跟全楼的人打成一片。社恐是什么？不存在的。你的字典里没有“冷场”两个字。", "share": "我是社牛，社交恐怖分子，你呢？"}, "yx": {"name": "隐形人", "tag": "神龙见首不见尾 · 隐形守护", "desc": "你是宿舍里的神秘存在。来无影去无踪，神龙见首不见尾。存在感为零，但缺了你，大家总觉得少了点什么。", "share": "我是隐形人，神龙见首不见尾，你呢？"}};
+var ARCH_ORDER = ["ay", "wm", "ws", "qg", "xx", "my", "sn", "yx"];
+var QUESTIONS = [{"q": "晚上十二点，你在干嘛？", "o": [{"t": "还在刷手机/打游戏", "s": {"ay": 2, "yx": 1}}, {"t": "收拾桌面", "s": {"ws": 2, "xx": 1}}, {"t": "还在看书", "s": {"xx": 2, "ay": 1}}, {"t": "在群里和人聊天", "s": {"sn": 2, "qg": 1}}]}, {"q": "饭点到了，你一般？", "o": [{"t": "打开外卖软件", "s": {"wm": 2, "ws": 1}}, {"t": "先问问室友想吃什么", "s": {"qg": 2, "wm": 1}}, {"t": "能拖就拖，饿了再说", "s": {"my": 2, "ay": 1}}, {"t": "随便吃点就行", "s": {"yx": 2, "wm": 1}}]}, {"q": "看到宿舍有点乱，你？", "o": [{"t": "顺手收拾了", "s": {"ws": 2, "xx": 1}}, {"t": "先记下来，等有空再说", "s": {"xx": 2, "ws": 1}}, {"t": "喊大家一起收拾", "s": {"sn": 2, "ws": 1}}, {"t": "假装没看见", "s": {"ay": 2, "ws": 1}}]}, {"q": "深夜，室友突然emo了，你？", "o": [{"t": "陪他聊聊", "s": {"qg": 2, "ws": 1}}, {"t": "递个耳机，让他自己静静", "s": {"my": 2, "yx": 1}}, {"t": "假装睡着了", "s": {"yx": 2, "wm": 1}}, {"t": "点份夜宵安慰他", "s": {"wm": 2, "qg": 1}}]}, {"q": "早上八点的课，你？", "o": [{"t": "提前到教室", "s": {"xx": 2, "ws": 1}}, {"t": "顺路叫上全宿舍", "s": {"sn": 2, "qg": 1}}, {"t": "掐点到", "s": {"ay": 2, "yx": 1}}, {"t": "从不迟到，但也不早到", "s": {"ws": 2, "xx": 1}}]}, {"q": "老师点名，你？", "o": [{"t": "假装在认真听", "s": {"my": 2, "yx": 1}}, {"t": "低头不说话", "s": {"yx": 2, "my": 1}}, {"t": "边听课边想吃什么", "s": {"wm": 2, "my": 1}}, {"t": "认真听，顺便记笔记给室友", "s": {"qg": 2, "xx": 1}}]}, {"q": "刚开学，你做的第一件事是？", "o": [{"t": "加遍全班微信", "s": {"sn": 2, "qg": 1}}, {"t": "熬夜打游戏", "s": {"ay": 2, "my": 1}}, {"t": "把床铺收拾整齐", "s": {"ws": 2, "xx": 1}}, {"t": "先去图书馆看看", "s": {"xx": 2, "ws": 1}}]}, {"q": "宿舍合照，你站哪？", "o": [{"t": "角落", "s": {"yx": 2, "my": 1}}, {"t": "拿着吃的那个", "s": {"wm": 2, "ws": 1}}, {"t": "中间，搂着大家", "s": {"qg": 2, "wm": 1}}, {"t": "负责拍照的那个", "s": {"my": 2, "yx": 1}}]}, {"q": "宿舍断电了，你？", "o": [{"t": "正好继续熬夜聊天", "s": {"ay": 2, "yx": 1}}, {"t": "拿出充电宝照明", "s": {"ws": 2, "my": 1}}, {"t": "借着手机光看书", "s": {"xx": 2, "ay": 1}}, {"t": "去串门聊天", "s": {"sn": 2, "wm": 1}}]}, {"q": "室友失恋了，你会？", "o": [{"t": "请他吃顿好的", "s": {"wm": 2, "qg": 1}}, {"t": "陪他聊到半夜", "s": {"qg": 2, "wm": 1}}, {"t": "假装不知道，给他空间", "s": {"my": 2, "yx": 1}}, {"t": "默默递纸巾", "s": {"yx": 2, "qg": 1}}]}, {"q": "值日表轮到你，你？", "o": [{"t": "提前打扫好", "s": {"ws": 2, "xx": 1}}, {"t": "按时完成", "s": {"xx": 2, "ws": 1}}, {"t": "拉上室友一起", "s": {"sn": 2, "qg": 1}}, {"t": "能拖就拖", "s": {"ay": 2, "my": 1}}]}, {"q": "考试周，你的状态是？", "o": [{"t": "帮室友划重点", "s": {"qg": 2, "xx": 1}}, {"t": "临时抱佛脚", "s": {"my": 2, "ay": 1}}, {"t": "独自默默复习", "s": {"yx": 2, "xx": 1}}, {"t": "边吃边学", "s": {"wm": 2, "xx": 1}}]}, {"q": "你的手机壁纸是？", "o": [{"t": "课程表", "s": {"xx": 2, "ws": 1}}, {"t": "和朋友的合照", "s": {"sn": 2, "qg": 1}}, {"t": "动漫/游戏", "s": {"ay": 2, "my": 1}}, {"t": "默认壁纸", "s": {"ws": 2, "yx": 1}}]}, {"q": "你的闹钟是？", "o": [{"t": "响了再睡五分钟", "s": {"my": 2, "ay": 1}}, {"t": "从来不设闹钟", "s": {"yx": 2, "my": 1}}, {"t": "外卖到了自然醒", "s": {"wm": 2, "ay": 1}}, {"t": "设三个，怕室友迟到", "s": {"qg": 2, "ws": 1}}]}, {"q": "周末你一般？", "o": [{"t": "约人出去玩", "s": {"sn": 2, "wm": 1}}, {"t": "通宵打游戏", "s": {"ay": 2, "my": 1}}, {"t": "大扫除", "s": {"ws": 2, "xx": 1}}, {"t": "去图书馆", "s": {"xx": 2, "ay": 1}}]}, {"q": "你的存在感？", "o": [{"t": "很低，经常被忽略", "s": {"yx": 2, "my": 1}}, {"t": "靠外卖刷存在感", "s": {"wm": 2, "yx": 1}}, {"t": "大家有事都找我", "s": {"qg": 2, "wm": 1}}, {"t": "时有时无", "s": {"my": 2, "ay": 1}}]}, {"q": "你的床铺什么样？", "o": [{"t": "乱中有序，半夜还亮着灯", "s": {"ay": 2, "yx": 1}}, {"t": "整整齐齐", "s": {"ws": 2, "xx": 1}}, {"t": "堆满了书", "s": {"xx": 2, "ay": 1}}, {"t": "床帘上挂满了小玩意儿", "s": {"sn": 2, "wm": 1}}]}, {"q": "宿舍聚餐，你负责？", "o": [{"t": "点菜", "s": {"wm": 2, "ws": 1}}, {"t": "活跃气氛", "s": {"qg": 2, "wm": 1}}, {"t": "负责吃", "s": {"my": 2, "wm": 1}}, {"t": "负责拍照", "s": {"yx": 2, "sn": 1}}]}, {"q": "你的桌面上一定有？", "o": [{"t": "消毒液和抹布", "s": {"ws": 2, "xx": 1}}, {"t": "一摞书", "s": {"xx": 2, "ay": 1}}, {"t": "各种小零食", "s": {"sn": 2, "wm": 1}}, {"t": "一杯没喝完的咖啡", "s": {"ay": 2, "my": 1}}]}, {"q": "你的口头禅是？", "o": [{"t": "“别难过，跟我说说”", "s": {"qg": 2, "sn": 1}}, {"t": "“明天再说”", "s": {"my": 2, "ay": 1}}, {"t": "“嗯”", "s": {"yx": 2, "my": 1}}, {"t": "“饿了，点外卖吧”", "s": {"wm": 2, "sn": 1}}]}, {"q": "宿舍熄灯后，你？", "o": [{"t": "打着手电看书", "s": {"xx": 2, "ay": 1}}, {"t": "和隔壁宿舍语音聊天", "s": {"sn": 2, "wm": 1}}, {"t": "继续刷手机", "s": {"ay": 2, "my": 1}}, {"t": "已经睡了", "s": {"ws": 2, "xx": 1}}]}, {"q": "宿舍活动，你一般？", "o": [{"t": "能不去就不去", "s": {"my": 2, "yx": 1}}, {"t": "默默参与", "s": {"yx": 2, "my": 1}}, {"t": "负责订吃的", "s": {"wm": 2, "sn": 1}}, {"t": "负责组织", "s": {"qg": 2, "sn": 1}}]}, {"q": "你的社交圈？", "o": [{"t": "全校都有认识的人", "s": {"sn": 2, "qg": 1}}, {"t": "固定几个夜猫子", "s": {"ay": 2, "sn": 1}}, {"t": "宿舍内部", "s": {"ws": 2, "sn": 1}}, {"t": "几个学霸", "s": {"xx": 2, "sn": 1}}]}, {"q": "毕业后，室友最可能记住你什么？", "o": [{"t": "“他好像住我们宿舍”", "s": {"yx": 2, "my": 1}}, {"t": "“外卖之王”", "s": {"wm": 2, "sn": 1}}, {"t": "“深夜知心大哥/大姐”", "s": {"qg": 2, "sn": 1}}, {"t": "“摸鱼大师”", "s": {"my": 2, "ay": 1}}]}, {"q": "毕业时，室友会怎么评价你？", "o": [{"t": "“夜猫子本猫”", "s": {"ay": 2, "sn": 1}}, {"t": "“宿舍最干净的人”", "s": {"ws": 2, "xx": 1}}, {"t": "“学霸”", "s": {"xx": 2, "ay": 1}}, {"t": "“社交达人”", "s": {"sn": 2, "qg": 1}}]}, {"q": "你的外卖备注常写？", "o": [{"t": "“多加辣”", "s": {"wm": 2, "my": 1}}, {"t": "“谢谢，辛苦了”", "s": {"qg": 2, "sn": 1}}, {"t": "“放门口就行”", "s": {"my": 2, "yx": 1}}, {"t": "很少点外卖", "s": {"yx": 2, "wm": 1}}]}, {"q": "宿舍大扫除，你的角色是？", "o": [{"t": "总指挥", "s": {"ws": 2, "sn": 1}}, {"t": "认真干活", "s": {"xx": 2, "ws": 1}}, {"t": "气氛组", "s": {"sn": 2, "qg": 1}}, {"t": "负责“监督”", "s": {"ay": 2, "my": 1}}]}, {"q": "宿舍里谁最了解你？", "o": [{"t": "大家都来找我倾诉", "s": {"qg": 2, "sn": 1}}, {"t": "没人了解，我藏得深", "s": {"my": 2, "yx": 1}}, {"t": "只有一两个", "s": {"yx": 2, "qg": 1}}, {"t": "外卖小哥", "s": {"wm": 2, "sn": 1}}]}, {"q": "你觉得大学最重要的事是？", "o": [{"t": "学习", "s": {"xx": 2, "qg": 1}}, {"t": "交朋友", "s": {"sn": 2, "qg": 1}}, {"t": "快乐", "s": {"ay": 2, "sn": 1}}, {"t": "保持宿舍整洁", "s": {"ws": 2, "xx": 1}}]}, {"q": "一句话形容你的宿舍人设？", "o": [{"t": "“摸鱼也是一种生活态度”", "s": {"my": 2, "ay": 1}}, {"t": "“你们聊，我听着”", "s": {"yx": 2, "my": 1}}, {"t": "“没有外卖解决不了的事”", "s": {"wm": 2, "sn": 1}}, {"t": "“有事找我聊聊”", "s": {"qg": 2, "sn": 1}}]}];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>

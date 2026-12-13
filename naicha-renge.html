@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的奶茶人格 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6e8e2;color:#3d2a24;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fffaf7;border:1px solid #f0d5c8;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(0,0,0,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #c98a7a;color:#c98a7a;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#c96a7a;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#7a5a4e;margin-bottom:16px}
+.meta{font-size:13px;color:#b08a7c;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#c96a7a;color:#ffffff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#c96a7a;border:1.5px solid #c96a7a}
+.note{font-size:12px;color:#b08a7c;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#b08a7c;margin-bottom:8px}
+.progress{height:8px;background:#f0d9cf;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#c96a7a,#d4a017);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#ffffff;border:1.5px solid #eccfc2;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#3d2a24;cursor:pointer}
+.opt:active{border-color:#c96a7a;background:#fdf0ea}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#fae8e2;color:#c96a7a;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#b08a7c;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:36px;color:#c96a7a;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#fbe4dc;color:#8a3d4d;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#7a5a4e;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #e0a894;background:#fdf0ea;border-radius:10px;padding:13px 12px;font-size:15px;color:#8a4a3d;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#b08a7c;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:66px;font-size:13px;color:#7a5a4e;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#f4ddd2;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#c96a7a,#d4a017);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#b08a7c;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#c96a7a;margin:16px 0 4px}
+.divider{height:1px;background:#f0d5c8;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的奶茶人格</h1>
+      <p class="sub">30 道奶茶小题，测测你是哪种饮品人格——珍珠奶茶、美式咖啡，还是白开水？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的奶茶人格是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {"zz": {"name": "珍珠奶茶", "tag": "经典永不过时 · 人见人爱", "desc": "你是经典永不过时的那一款。人见人爱，走到哪儿都有人点你的名。简单、直接、快乐——你的生活哲学就是：先喝奶茶，再想别的。", "share": "我是珍珠奶茶，经典永不过时，你呢？"}, "yz": {"name": "杨枝甘露", "tag": "清爽甜美 · 夏日限定", "desc": "你是清爽甜美的夏日限定。外表清新，内里丰富，芒果的甜、西米的Q、柚子的香，一口下去，整个夏天都亮了。", "share": "我是杨枝甘露，清爽甜美，你呢？"}, "ms": {"name": "美式咖啡", "tag": "苦中带甜 · 清醒克制", "desc": "你是苦中带甜的清醒克制。不加糖、不加奶，真实又直接。别人靠奶茶续命，你靠美式清醒。苦尽甘来，是你的人生信条。", "share": "我是美式咖啡，苦中带甜，你呢？"}, "mc": {"name": "抹茶拿铁", "tag": "温润清雅 · 治愈系", "desc": "你是温润清雅的治愈系。不争不抢，安安静静地治愈每一个疲惫的灵魂。你的温柔，像抹茶一样，初尝微苦，回味甘甜。", "share": "我是抹茶拿铁，温润清雅，你呢？"}, "sg": {"name": "水果茶", "tag": "元气满满 · 活力四射", "desc": "你是元气满满的活力四射。走到哪儿都自带阳光，快乐会传染。你的生活里没有阴天，只有满满的维C和好心情。", "share": "我是水果茶，元气满满，你呢？"}, "rk": {"name": "热可可", "tag": "温暖治愈 · 冬日拥抱", "desc": "你是温暖治愈的冬日拥抱。冷的时候，你是第一个想到要抱抱的人。你的存在本身，就是一种治愈。", "share": "我是热可可，温暖治愈，你呢？"}, "ng": {"name": "芝士奶盖", "tag": "层次丰富 · 惊喜不断", "desc": "你是层次丰富的惊喜不断。第一口是芝士的咸香，第二口是茶的清甜。跟你相处，永远有新发现——你远比看起来有趣得多。", "share": "我是芝士奶盖，层次丰富，你呢？"}, "bk": {"name": "白开水", "tag": "返璞归真 · 简单纯粹", "desc": "你是返璞归真的简单纯粹。不花哨、不做作，清清白白、干干净净。别人追求复杂，你追求简单——简单，才是最难的高级。", "share": "我是白开水，返璞归真，你呢？"}};
+var ARCH_ORDER = ["zz", "yz", "ms", "mc", "sg", "rk", "ng", "bk"];
+var QUESTIONS = [{"q": "你的日常穿搭？", "o": [{"t": "舒适百搭，怎么穿都行", "s": {"zz": 2, "rk": 1}}, {"t": "简约高级，质感拉满", "s": {"mc": 2, "ng": 1}}, {"t": "清新活泼，色彩明亮", "s": {"sg": 2, "mc": 1}}, {"t": "时髦精致，细节到位", "s": {"ng": 2, "zz": 1}}]}, {"q": "你的工作状态？", "o": [{"t": "甜蜜高效，元气满满", "s": {"yz": 2, "sg": 1}}, {"t": "高效专注，不拖泥带水", "s": {"ms": 2, "mc": 1}}, {"t": "温暖治愈，慢慢来", "s": {"rk": 2, "ng": 1}}, {"t": "极简专注，拒绝内耗", "s": {"bk": 2, "ms": 1}}]}, {"q": "你的社交风格？", "o": [{"t": "温和有礼，不急不躁", "s": {"mc": 2, "rk": 1}}, {"t": "热情开朗，自来熟", "s": {"sg": 2, "yz": 1}}, {"t": "精致优雅，社交达人", "s": {"ng": 2, "zz": 1}}, {"t": "随和好相处", "s": {"zz": 2, "mc": 1}}]}, {"q": "早上起床第一件事？", "o": [{"t": "冲一杯咖啡", "s": {"ms": 2, "bk": 1}}, {"t": "赖床五分钟", "s": {"rk": 2, "zz": 1}}, {"t": "喝一杯温水", "s": {"bk": 2, "rk": 1}}, {"t": "吃点甜的", "s": {"yz": 2, "sg": 1}}]}, {"q": "你的理想旅行是？", "o": [{"t": "海岛度假", "s": {"sg": 2, "yz": 1}}, {"t": "精致城市游", "s": {"ng": 2, "mc": 1}}, {"t": "美食之旅", "s": {"zz": 2, "ng": 1}}, {"t": "山间茶室", "s": {"mc": 2, "ng": 1}}]}, {"q": "下雨天，你想？", "o": [{"t": "宅家喝热可可", "s": {"rk": 2, "zz": 1}}, {"t": "听雨声发呆", "s": {"bk": 2, "ms": 1}}, {"t": "吃甜品", "s": {"yz": 2, "sg": 1}}, {"t": "冒雨去买咖啡", "s": {"ms": 2, "bk": 1}}]}, {"q": "你的购物习惯？", "o": [{"t": "追求品质", "s": {"ng": 2, "mc": 1}}, {"t": "随性，看到喜欢的就买", "s": {"zz": 2, "rk": 1}}, {"t": "精挑细选", "s": {"mc": 2, "ng": 1}}, {"t": "只买实用的", "s": {"sg": 2, "zz": 1}}]}, {"q": "你的生活态度？", "o": [{"t": "极简", "s": {"bk": 2, "ms": 1}}, {"t": "甜蜜", "s": {"yz": 2, "sg": 1}}, {"t": "高效", "s": {"ms": 2, "bk": 1}}, {"t": "温暖", "s": {"rk": 2, "zz": 1}}]}, {"q": "你的朋友圈画风？", "o": [{"t": "日常碎片，真实可爱", "s": {"zz": 2, "sg": 1}}, {"t": "极简高级，ins风", "s": {"mc": 2, "ng": 1}}, {"t": "阳光沙滩，活力满满", "s": {"sg": 2, "yz": 1}}, {"t": "精致生活，氛围感拉满", "s": {"ng": 2, "mc": 1}}]}, {"q": "遇到难题，你？", "o": [{"t": "先吃点甜的冷静一下", "s": {"yz": 2, "sg": 1}}, {"t": "直接硬刚", "s": {"ms": 2, "bk": 1}}, {"t": "慢慢想，不着急", "s": {"rk": 2, "zz": 1}}, {"t": "化繁为简", "s": {"bk": 2, "ms": 1}}]}, {"q": "你的拍照风格？", "o": [{"t": "日系清新", "s": {"mc": 2, "bk": 1}}, {"t": "阳光活力", "s": {"sg": 2, "yz": 1}}, {"t": "高级氛围感", "s": {"ng": 2, "mc": 1}}, {"t": "随手拍也好看", "s": {"zz": 2, "rk": 1}}]}, {"q": "你的emo时刻？", "o": [{"t": "靠咖啡提神硬扛", "s": {"ms": 2, "bk": 1}}, {"t": "喝杯热可可治愈", "s": {"rk": 2, "zz": 1}}, {"t": "跑步出汗", "s": {"bk": 2, "ms": 1}}, {"t": "吃甜品", "s": {"yz": 2, "sg": 1}}]}, {"q": "你的穿衣风格？", "o": [{"t": "清新亮色", "s": {"sg": 2, "zz": 1}}, {"t": "精致优雅", "s": {"ng": 2, "mc": 1}}, {"t": "舒适百搭", "s": {"zz": 2, "rk": 1}}, {"t": "简约日系", "s": {"mc": 2, "ng": 1}}]}, {"q": "你的治愈方式？", "o": [{"t": "一杯热可可", "s": {"rk": 2, "zz": 1}}, {"t": "运动出汗", "s": {"bk": 2, "ms": 1}}, {"t": "吃甜品", "s": {"yz": 2, "sg": 1}}, {"t": "一杯黑咖啡", "s": {"ms": 2, "bk": 1}}]}, {"q": "你的朋友评价你？", "o": [{"t": "精致", "s": {"ng": 2, "mc": 1}}, {"t": "好相处", "s": {"zz": 2, "mc": 1}}, {"t": "有品位", "s": {"mc": 2, "ng": 1}}, {"t": "阳光", "s": {"sg": 2, "yz": 1}}]}, {"q": "你的微信头像是？", "o": [{"t": "纯色/风景", "s": {"bk": 2, "ms": 1}}, {"t": "甜品/自拍", "s": {"yz": 2, "sg": 1}}, {"t": "工作相关", "s": {"ms": 2, "bk": 1}}, {"t": "暖色调插画", "s": {"rk": 2, "zz": 1}}]}, {"q": "你的口头禅？", "o": [{"t": "“都行，我都可以”", "s": {"zz": 2, "rk": 1}}, {"t": "“这个质感不错”", "s": {"mc": 2, "ng": 1}}, {"t": "“走，出去玩”", "s": {"sg": 2, "yz": 1}}, {"t": "“我要最好的”", "s": {"ng": 2, "zz": 1}}]}, {"q": "你的睡眠质量？", "o": [{"t": "甜甜的，一觉到天亮", "s": {"yz": 2, "sg": 1}}, {"t": "很少，靠咖啡续命", "s": {"ms": 2, "bk": 1}}, {"t": "像被窝一样温暖", "s": {"rk": 2, "zz": 1}}, {"t": "规律作息，早睡早起", "s": {"bk": 2, "ms": 1}}]}, {"q": "你的房间什么样？", "o": [{"t": "简约原木风", "s": {"mc": 2, "ng": 1}}, {"t": "明亮清新", "s": {"sg": 2, "mc": 1}}, {"t": "精致轻奢", "s": {"ng": 2, "mc": 1}}, {"t": "温馨舒适", "s": {"zz": 2, "rk": 1}}]}, {"q": "你的座右铭？", "o": [{"t": "“先苦后甜”", "s": {"ms": 2, "bk": 1}}, {"t": "“生活要甜一点”", "s": {"rk": 2, "yz": 1}}, {"t": "“简单就好”", "s": {"bk": 2, "ms": 1}}, {"t": "“人生苦短，先吃甜的”", "s": {"yz": 2, "sg": 1}}]}, {"q": "你的拿手菜？", "o": [{"t": "水果沙拉", "s": {"sg": 2, "yz": 1}}, {"t": "精致摆盘", "s": {"ng": 2, "mc": 1}}, {"t": "家常菜", "s": {"zz": 2, "rk": 1}}, {"t": "茶点", "s": {"mc": 2, "ng": 1}}]}, {"q": "你的熬夜原因？", "o": [{"t": "追剧", "s": {"rk": 2, "zz": 1}}, {"t": "想事情", "s": {"bk": 2, "ms": 1}}, {"t": "吃夜宵", "s": {"yz": 2, "sg": 1}}, {"t": "加班", "s": {"ms": 2, "bk": 1}}]}, {"q": "你的约会理想地？", "o": [{"t": "高级餐厅", "s": {"ng": 2, "mc": 1}}, {"t": "奶茶店", "s": {"zz": 2, "rk": 1}}, {"t": "茶室", "s": {"mc": 2, "ms": 1}}, {"t": "公园野餐", "s": {"sg": 2, "yz": 1}}]}, {"q": "你的解压方式？", "o": [{"t": "运动", "s": {"bk": 2, "ms": 1}}, {"t": "吃甜品", "s": {"yz": 2, "sg": 1}}, {"t": "工作", "s": {"ms": 2, "bk": 1}}, {"t": "宅家", "s": {"rk": 2, "zz": 1}}]}, {"q": "你的理想周末？", "o": [{"t": "宅家追剧，点杯奶茶", "s": {"zz": 2, "rk": 1}}, {"t": "逛画展，喝杯抹茶", "s": {"mc": 2, "ng": 1}}, {"t": "户外野餐，晒太阳", "s": {"sg": 2, "yz": 1}}, {"t": "精致下午茶", "s": {"ng": 2, "mc": 1}}]}, {"q": "你的消费观？", "o": [{"t": "该花的花，该甜的甜", "s": {"yz": 2, "sg": 1}}, {"t": "只买必需品", "s": {"ms": 2, "bk": 1}}, {"t": "舍得为快乐花钱", "s": {"rk": 2, "zz": 1}}, {"t": "极简主义", "s": {"bk": 2, "ms": 1}}]}, {"q": "你的爱情观？", "o": [{"t": "细水长流", "s": {"mc": 2, "rk": 1}}, {"t": "热烈真诚", "s": {"sg": 2, "yz": 1}}, {"t": "势均力敌", "s": {"ng": 2, "ms": 1}}, {"t": "平平淡淡才是真", "s": {"zz": 2, "rk": 1}}]}, {"q": "你的手机壁纸？", "o": [{"t": "极简纯色", "s": {"ms": 2, "bk": 1}}, {"t": "暖色调", "s": {"rk": 2, "zz": 1}}, {"t": "默认壁纸", "s": {"bk": 2, "ms": 1}}, {"t": "甜品图片", "s": {"yz": 2, "sg": 1}}]}, {"q": "你的快乐来源？", "o": [{"t": "阳光和新鲜空气", "s": {"sg": 2, "yz": 1}}, {"t": "精致生活", "s": {"ng": 2, "mc": 1}}, {"t": "美食", "s": {"zz": 2, "rk": 1}}, {"t": "一杯好茶", "s": {"mc": 2, "ms": 1}}]}, {"q": "一句话形容你？", "o": [{"t": "“生活要有点甜”", "s": {"rk": 2, "yz": 1}}, {"t": "“简单点，挺好”", "s": {"bk": 2, "ms": 1}}, {"t": "“甜蜜暴击”", "s": {"yz": 2, "sg": 1}}, {"t": "“苦才是人生的底色”", "s": {"ms": 2, "bk": 1}}]}];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>

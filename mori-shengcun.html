@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的末日生存人设 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#171512;color:#ece5d8;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#221e19;border:1px solid #3d362c;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(0,0,0,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #d8a04a;color:#d8a04a;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#e07840;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#c2b8a4;margin-bottom:16px}
+.meta{font-size:13px;color:#8d8271;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#e07840;color:#ffffff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#e07840;border:1.5px solid #e07840}
+.note{font-size:12px;color:#8d8271;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#8d8271;margin-bottom:8px}
+.progress{height:8px;background:#332e26;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#e07840,#c9a227);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#221e19;border:1.5px solid #453d30;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#ece5d8;cursor:pointer}
+.opt:active{border-color:#e07840;background:#2c261e}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#332e26;color:#f0c98a;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#8d8271;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:36px;color:#e07840;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#332e26;color:#f0c98a;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#c2b8a4;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #6b5a3a;background:#2a241c;border-radius:10px;padding:13px 12px;font-size:15px;color:#d8cbb2;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#8d8271;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:80px;font-size:13px;color:#c2b8a4;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#332e26;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#e07840,#c9a227);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#8d8271;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#e07840;margin:16px 0 4px}
+.divider{height:1px;background:#3d362c;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的末日生存人设</h1>
+      <p class="sub">30 道生存小题，测测末日来了你是哪种人——庇护所领袖、独狼，还是气氛组？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的末日生存人设是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {"ls": {"name": "庇护所领袖", "tag": "末日大家长 · 人心所向", "desc": "乱世里你天生就是主心骨。别人慌的时候，你已经在分工；别人吵的时候，你一句话就能让全场安静。跟着你，心里踏实——因为你从不把同伴抛下。", "share": "我是庇护所领袖，跟我走，都能活，你呢？"}, "dl": {"name": "独狼", "tag": "独来独往 · 自由至上", "desc": "你独来独往，不是孤僻，是自由。一个人的路，你走得比谁都稳。不需要掌声，也不需要同伴，你的背影就是安全感本身。", "share": "我是独狼，一个人也能活得很好，你呢？"}, "yb": {"name": "医疗兵", "tag": "白衣天使 · 末日守护", "desc": "你心细手稳，是队伍里的守护神。别人只看到伤口，你看到的是怎么让它好起来。有你在，再黑的夜里都有人守着一盏灯。", "share": "我是医疗兵，有我在，没意外，你呢？"}, "wz": {"name": "物资大亨", "tag": "囤货之王 · 末日富翁", "desc": "你对物资的嗅觉比雷达还灵。别人眼里的破烂，在你眼里都是硬通货。末日里，别人靠运气，你靠囤货——安全感，是你一箱一箱攒出来的。", "share": "我是物资大亨，跟着我，有肉吃，你呢？"}, "sh": {"name": "拾荒王者", "tag": "废墟淘宝 · 化腐朽为神奇", "desc": "废墟是你的淘宝场。你总能在别人不要的东西里，翻出宝贝。一根铁丝、一块破布，到你手里都能变成有用的东西。化腐朽为神奇，是你的超能力。", "share": "我是拾荒王者，废墟淘宝，你呢？"}, "js": {"name": "技术宅", "tag": "修好一切 · 科技续命", "desc": "你相信没有修不好的东西，只有没有拆开看的勇气。断电断网断水？没关系，你总有办法让一切重新运转。末日里，科技就是你的超能力。", "share": "我是技术宅，修好一切，你呢？"}, "tp": {"name": "谈判专家", "tag": "舌战群雄 · 化敌为友", "desc": "你的嘴就是最强的武器。剑拔弩张的时候，你三句话就能化干戈为玉帛。别人靠拳头，你靠谈判桌——不战而胜，才是最高级的赢。", "share": "我是谈判专家，舌战群雄，你呢？"}, "qf": {"name": "气氛组", "tag": "末日也要快乐 · 士气担当", "desc": "末日也要快乐，是你的座右铭。别人愁眉苦脸，你负责让大家笑出声。士气这种东西，看不见摸不着，但有你在，它就一直在。", "share": "我是气氛组，末日也要快乐，你呢？"}};
+var ARCH_ORDER = ["ls", "dl", "yb", "wz", "sh", "js", "tp", "qf"];
+var QUESTIONS = [{"q": "末日来临，你第一反应是？", "o": [{"t": "组织大家建庇护所", "s": {"ls": 2, "yb": 1}}, {"t": "先看看有没有人受伤", "s": {"yb": 2, "ls": 1}}, {"t": "先去废墟里找找有用的东西", "s": {"sh": 2, "dl": 1}}, {"t": "和身边的人谈谈合作", "s": {"tp": 2, "wz": 1}}]}, {"q": "背包只能装三样，你带？", "o": [{"t": "地图和指南针", "s": {"dl": 2, "yb": 1}}, {"t": "压缩饼干和水", "s": {"wz": 2, "dl": 1}}, {"t": "多功能工具", "s": {"js": 2, "dl": 1}}, {"t": "一包零食和一副牌", "s": {"qf": 2, "wz": 1}}]}, {"q": "遇到陌生幸存者，你？", "o": [{"t": "先看他有没有受伤", "s": {"yb": 2, "qf": 1}}, {"t": "看看他身上有没有能换的东西", "s": {"sh": 2, "wz": 1}}, {"t": "先聊聊，探探底", "s": {"tp": 2, "wz": 1}}, {"t": "邀请加入队伍", "s": {"ls": 2, "dl": 1}}]}, {"q": "夜里轮到你守夜，你会？", "o": [{"t": "清点一遍物资", "s": {"wz": 2, "yb": 1}}, {"t": "顺便修修装备", "s": {"js": 2, "dl": 1}}, {"t": "讲个笑话提神", "s": {"qf": 2, "yb": 1}}, {"t": "一个人静静守着", "s": {"dl": 2, "yb": 1}}]}, {"q": "食物只剩最后一份，你？", "o": [{"t": "去废墟再找找", "s": {"sh": 2, "yb": 1}}, {"t": "拿去换更有用的东西", "s": {"tp": 2, "wz": 1}}, {"t": "按人头公平分", "s": {"ls": 2, "yb": 1}}, {"t": "让给老人小孩", "s": {"yb": 2, "qf": 1}}]}, {"q": "废墟里发现一台坏收音机，你？", "o": [{"t": "试着修好它", "s": {"js": 2, "ls": 1}}, {"t": "对着它唱歌解闷", "s": {"qf": 2, "dl": 1}}, {"t": "看一眼就走，不关我事", "s": {"dl": 2, "sh": 1}}, {"t": "拿去跟人换吃的", "s": {"wz": 2, "tp": 1}}]}, {"q": "队伍里有人吵架，你？", "o": [{"t": "出面调解", "s": {"tp": 2, "ls": 1}}, {"t": "定个规矩", "s": {"ls": 2, "tp": 1}}, {"t": "先安抚受伤的情绪", "s": {"yb": 2, "qf": 1}}, {"t": "去废墟找点东西回来转移注意力", "s": {"sh": 2, "yb": 1}}]}, {"q": "你的末日座右铭是？", "o": [{"t": "“笑到最后才是赢”", "s": {"qf": 2, "tp": 1}}, {"t": "“一个人也能活得很好”", "s": {"dl": 2, "sh": 1}}, {"t": "“物资就是安全感”", "s": {"wz": 2, "dl": 1}}, {"t": "“修好一切”", "s": {"js": 2, "dl": 1}}]}, {"q": "末日前的你，最像？", "o": [{"t": "班长/组织者", "s": {"ls": 2, "js": 1}}, {"t": "班里的暖心同学", "s": {"yb": 2, "qf": 1}}, {"t": "总能在旧货市场淘到宝的人", "s": {"sh": 2, "js": 1}}, {"t": "班里的和事佬", "s": {"tp": 2, "ls": 1}}]}, {"q": "发现一座废弃医院，你先？", "o": [{"t": "悄悄潜入，不惊动别人", "s": {"dl": 2, "sh": 1}}, {"t": "找值钱的物资", "s": {"wz": 2, "dl": 1}}, {"t": "找能用的设备", "s": {"js": 2, "wz": 1}}, {"t": "找找有没有人可以聊聊", "s": {"qf": 2, "tp": 1}}]}, {"q": "丧尸围城（开玩笑的），你的武器是？", "o": [{"t": "医疗箱", "s": {"yb": 2, "ls": 1}}, {"t": "废墟里捡的铁棍", "s": {"sh": 2, "js": 1}}, {"t": "一张能说会道的嘴", "s": {"tp": 2, "qf": 1}}, {"t": "指挥大家布防", "s": {"ls": 2, "tp": 1}}]}, {"q": "平时你囤东西吗？", "o": [{"t": "囤，越多越安心", "s": {"wz": 2, "js": 1}}, {"t": "囤零件和工具", "s": {"js": 2, "dl": 1}}, {"t": "囤零食和快乐", "s": {"qf": 2, "wz": 1}}, {"t": "只囤必需品", "s": {"dl": 2, "ls": 1}}]}, {"q": "你最擅长的技能是？", "o": [{"t": "淘宝捡漏", "s": {"sh": 2, "js": 1}}, {"t": "谈判", "s": {"tp": 2, "ls": 1}}, {"t": "组织协调", "s": {"ls": 2, "tp": 1}}, {"t": "包扎急救", "s": {"yb": 2, "ls": 1}}]}, {"q": "末日里最不能忍受的是？", "o": [{"t": "断电断网", "s": {"js": 2, "sh": 1}}, {"t": "无聊", "s": {"qf": 2, "tp": 1}}, {"t": "失去自由", "s": {"dl": 2, "sh": 1}}, {"t": "没吃没喝", "s": {"wz": 2, "sh": 1}}]}, {"q": "你会怎么找食物？", "o": [{"t": "以物易物", "s": {"tp": 2, "wz": 1}}, {"t": "种菜养鸡，自给自足", "s": {"ls": 2, "js": 1}}, {"t": "先看看有没有人需要帮助", "s": {"yb": 2, "qf": 1}}, {"t": "翻废墟淘宝", "s": {"sh": 2, "js": 1}}]}, {"q": "队友生病了，你？", "o": [{"t": "讲笑话逗他开心", "s": {"qf": 2, "yb": 1}}, {"t": "让他自己休息，别打扰", "s": {"dl": 2, "sh": 1}}, {"t": "拿出储备的药", "s": {"wz": 2, "yb": 1}}, {"t": "做个简易担架", "s": {"js": 2, "yb": 1}}]}, {"q": "你的睡眠习惯？", "o": [{"t": "轮班睡，保持警惕", "s": {"ls": 2, "dl": 1}}, {"t": "睡前检查一遍大家的状况", "s": {"yb": 2, "ls": 1}}, {"t": "睡在物资旁边才安心", "s": {"sh": 2, "wz": 1}}, {"t": "睡前和大家聊聊天", "s": {"tp": 2, "qf": 1}}]}, {"q": "末日后第一件想做的事？", "o": [{"t": "找个没人的地方清净", "s": {"dl": 2, "sh": 1}}, {"t": "开个集市做买卖", "s": {"wz": 2, "tp": 1}}, {"t": "修好发电机", "s": {"js": 2, "sh": 1}}, {"t": "办一场篝火晚会", "s": {"qf": 2, "ls": 1}}]}, {"q": "你对末日的态度是？", "o": [{"t": "先活下去再说", "s": {"yb": 2, "wz": 1}}, {"t": "废墟里也有宝贝", "s": {"sh": 2, "js": 1}}, {"t": "总能谈出一条活路", "s": {"tp": 2, "ls": 1}}, {"t": "末日也是新开始", "s": {"ls": 2, "qf": 1}}]}, {"q": "选队友你最看重？", "o": [{"t": "有物资", "s": {"wz": 2, "tp": 1}}, {"t": "会修东西", "s": {"js": 2, "wz": 1}}, {"t": "有意思", "s": {"qf": 2, "tp": 1}}, {"t": "身手好", "s": {"dl": 2, "sh": 1}}]}, {"q": "你的背包里一定有？", "o": [{"t": "淘来的小玩意儿", "s": {"sh": 2, "js": 1}}, {"t": "一包用来交换的糖", "s": {"tp": 2, "wz": 1}}, {"t": "对讲机", "s": {"ls": 2, "js": 1}}, {"t": "创可贴和药", "s": {"yb": 2, "wz": 1}}]}, {"q": "遇到难题，你习惯？", "o": [{"t": "拆开研究", "s": {"js": 2, "sh": 1}}, {"t": "先笑一笑再想", "s": {"qf": 2, "tp": 1}}, {"t": "自己琢磨", "s": {"dl": 2, "js": 1}}, {"t": "花钱买答案", "s": {"wz": 2, "tp": 1}}]}, {"q": "末日里的娱乐是？", "o": [{"t": "下棋打牌", "s": {"tp": 2, "qf": 1}}, {"t": "组织篝火晚会", "s": {"ls": 2, "qf": 1}}, {"t": "教大家急救知识", "s": {"yb": 2, "ls": 1}}, {"t": "修修补补当消遣", "s": {"sh": 2, "js": 1}}]}, {"q": "你最怕什么？", "o": [{"t": "无聊", "s": {"qf": 2, "tp": 1}}, {"t": "失去自由", "s": {"dl": 2, "qf": 1}}, {"t": "断粮断水", "s": {"wz": 2, "sh": 1}}, {"t": "停电", "s": {"js": 2, "sh": 1}}]}, {"q": "别人眼中的你？", "o": [{"t": "可靠的领头人", "s": {"ls": 2, "tp": 1}}, {"t": "温暖的守护者", "s": {"yb": 2, "qf": 1}}, {"t": "眼光毒辣的淘宝者", "s": {"sh": 2, "js": 1}}, {"t": "能说会道的和事佬", "s": {"tp": 2, "ls": 1}}]}, {"q": "发现一箱罐头，你？", "o": [{"t": "自己留着慢慢吃", "s": {"dl": 2, "wz": 1}}, {"t": "藏起来当储备", "s": {"wz": 2, "dl": 1}}, {"t": "检查保质期和罐口", "s": {"js": 2, "yb": 1}}, {"t": "开一罐庆祝一下", "s": {"qf": 2, "tp": 1}}]}, {"q": "你的末日小屋里一定有？", "o": [{"t": "药箱", "s": {"yb": 2, "wz": 1}}, {"t": "淘来的各种零件", "s": {"sh": 2, "js": 1}}, {"t": "一张谈判桌", "s": {"tp": 2, "ls": 1}}, {"t": "规划图和规章", "s": {"ls": 2, "js": 1}}]}, {"q": "如果末日结束，你想？", "o": [{"t": "开店做生意", "s": {"wz": 2, "js": 1}}, {"t": "当个修理工", "s": {"js": 2, "sh": 1}}, {"t": "开个游乐场", "s": {"qf": 2, "ls": 1}}, {"t": "继续流浪", "s": {"dl": 2, "sh": 1}}]}, {"q": "你觉得末日里最珍贵的是？", "o": [{"t": "发现", "s": {"sh": 2, "js": 1}}, {"t": "信任", "s": {"tp": 2, "ls": 1}}, {"t": "秩序", "s": {"ls": 2, "tp": 1}}, {"t": "健康", "s": {"yb": 2, "wz": 1}}]}, {"q": "一句话形容你的末日人设？", "o": [{"t": "“没有修不好的东西”", "s": {"js": 2, "sh": 1}}, {"t": "“末日也要快乐”", "s": {"qf": 2, "ls": 1}}, {"t": "“别跟着我”", "s": {"dl": 2, "sh": 1}}, {"t": "“跟着我，有肉吃”", "s": {"wz": 2, "tp": 1}}]}];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>

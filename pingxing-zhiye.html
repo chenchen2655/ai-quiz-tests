@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的平行宇宙职业 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#0f1424;color:#e9e7f2;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#1a2138;border:1px solid #2c3a5e;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(0,0,0,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #a99aff;color:#a99aff;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#8b7cf6;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#b7bdd6;margin-bottom:16px}
+.meta{font-size:13px;color:#7f87a8;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#8b7cf6;color:#ffffff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#8b7cf6;border:1.5px solid #8b7cf6}
+.note{font-size:12px;color:#7f87a8;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#7f87a8;margin-bottom:8px}
+.progress{height:8px;background:#26304f;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#8b7cf6,#38b6d9);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#1a2138;border:1.5px solid #33406b;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#e9e7f2;cursor:pointer}
+.opt:active{border-color:#8b7cf6;background:#232c4d}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#2c3a5e;color:#c9b8ff;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#7f87a8;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:30px;color:#8b7cf6;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#2c3a5e;color:#c9b8ff;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#b7bdd6;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #4a5a8f;background:#222c4d;border-radius:10px;padding:13px 12px;font-size:15px;color:#c9cfe9;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#7f87a8;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:108px;font-size:13px;color:#b7bdd6;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#26304f;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#8b7cf6,#38b6d9);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#7f87a8;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#8b7cf6;margin:16px 0 4px}
+.divider{height:1px;background:#2c3a5e;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的平行宇宙职业</h1>
+      <p class="sub">30 道生活小题，测测你在平行宇宙里靠什么吃饭——星际厨师、记忆商人，还是梦境建筑师？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的平行宇宙职业是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {"cs": {"name": "星际厨师", "tag": "星尘入馔 · 舌尖漫游", "desc": "你的人生信条是：没有一顿好吃的解决不了的问题。别人emo靠聊天，你emo靠下厨。你的厨房就是你的宇宙飞船，锅铲就是你的操纵杆。走到哪儿，香味就飘到哪儿——朋友圈里那个永远在晒美食的人，就是你。", "share": "我是星际厨师，星尘入馔，你呢？"}, "jy": {"name": "记忆商人", "tag": "记忆典当 · 昨日买卖", "desc": "你是个行走的回忆收藏家。旧车票、老照片、聊天记录，你都舍不得删。对你来说，回忆不是过去，而是可以随时取出来的宝贝。别人向前看，你负责帮大家记住来时的路。", "share": "我是记忆商人，昨日买卖，你呢？"}, "mj": {"name": "梦境建筑师", "tag": "筑梦为业 · 造梦工坊", "desc": "你的脑子里住着一个造梦工坊。白天想的点子，晚上都能在梦里盖成房子。你总能在别人看不到的地方，看见另一种可能。现实太小，装不下你的想象力。", "share": "我是梦境建筑师，筑梦为业，你呢？"}, "sj": {"name": "时间修理工", "tag": "补时匠人 · 岁月维修", "desc": "你天生自带秩序感，哪里乱了，你就想把它修好。别人的时间总是不够用，你的时间却安排得明明白白。慢一点没关系，稳住，就能赢到最后。", "share": "我是时间修理工，岁月维修，你呢？"}, "qx": {"name": "情绪调香师", "tag": "心情入瓶 · 气味魔法", "desc": "你对情绪的嗅觉比谁都灵敏。谁开心、谁难过，你一眼就能看出来。你总能用一句话、一个拥抱，把别人的心情调回正轨。跟你在一起，连空气都是香的。", "share": "我是情绪调香师，心情入瓶，你呢？"}, "kd": {"name": "废土快递员", "tag": "废土速递 · 使命必达", "desc": "你是个行走的靠谱本谱。答应的事，再难也要送到。别人眼里的末日，在你这里不过是又一条要准时跑完的路。风里雨里，你从不掉链子。", "share": "我是废土快递员，使命必达，你呢？"}, "wj": {"name": "异星外交官", "tag": "星际和事佬 · 文明使者", "desc": "你天生会社交，跟谁都能聊得来。外星人来了，你也能请人家喝杯茶、谈成一笔买卖。你的武器不是拳头，是情商和一张能把话说到人心里的嘴——当然，是善意的那种。", "share": "我是异星外交官，文明使者，你呢？"}, "gc": {"name": "平行宇宙观察员", "tag": "万界旁观 · 记录者", "desc": "你是个天生的旁观者，喜欢静静地看这个世界。别人急着下场，你先看明白再说。一万个平行宇宙里，你都活得清醒又自在。看透不说透，是你最大的温柔。", "share": "我是平行宇宙观察员，万界旁观，你呢？"}};
+var ARCH_ORDER = ["cs", "jy", "mj", "sj", "qx", "kd", "wj", "gc"];
+var QUESTIONS = [{"q": "如果能瞬间学会一门手艺，你选？", "o": [{"t": "做菜，做出让人幸福的味道", "s": {"cs": 2, "qx": 1}}, {"t": "给别人的梦盖房子", "s": {"mj": 2, "qx": 1}}, {"t": "把心情装进瓶子", "s": {"qx": 2, "cs": 1}}, {"t": "跟外星人交朋友", "s": {"wj": 2, "mj": 1}}]}, {"q": "你家冰箱里最可能有什么？", "o": [{"t": "贴满标签的旧物", "s": {"jy": 2, "wj": 1}}, {"t": "工具箱和备用零件", "s": {"sj": 2, "wj": 1}}, {"t": "囤好的速食", "s": {"kd": 2, "sj": 1}}, {"t": "一本观察日记", "s": {"gc": 2, "mj": 1}}]}, {"q": "睡前脑子里在想什么？", "o": [{"t": "一个没做完的梦", "s": {"mj": 2, "qx": 1}}, {"t": "明天怎么让自己开心点", "s": {"qx": 2, "cs": 1}}, {"t": "明天要见的人", "s": {"wj": 2, "mj": 1}}, {"t": "明天吃什么", "s": {"cs": 2, "wj": 1}}]}, {"q": "朋友心情不好，你会？", "o": [{"t": "帮他把日程理一理", "s": {"sj": 2, "kd": 1}}, {"t": "直接帮他把问题解决掉", "s": {"kd": 2, "sj": 1}}, {"t": "默默陪着他", "s": {"gc": 2, "mj": 1}}, {"t": "陪他翻旧照片聊天", "s": {"jy": 2, "mj": 1}}]}, {"q": "旅行时你最在意？", "o": [{"t": "旅行能不能让人放松", "s": {"qx": 2, "cs": 1}}, {"t": "能不能交到新朋友", "s": {"wj": 2, "mj": 1}}, {"t": "当地美食", "s": {"cs": 2, "qx": 1}}, {"t": "有没有奇妙的体验", "s": {"mj": 2, "wj": 1}}]}, {"q": "如果有一台时光机，你想？", "o": [{"t": "回去帮过去的自己一把", "s": {"kd": 2, "sj": 1}}, {"t": "去未来看看世界", "s": {"gc": 2, "sj": 1}}, {"t": "看看年轻时的自己", "s": {"jy": 2, "wj": 1}}, {"t": "修好过去的一个遗憾", "s": {"sj": 2, "mj": 1}}]}, {"q": "你的手机里最多的 App 是？", "o": [{"t": "社交和聊天", "s": {"wj": 2, "sj": 1}}, {"t": "外卖和菜谱", "s": {"cs": 2, "kd": 1}}, {"t": "冥想和睡眠", "s": {"mj": 2, "qx": 1}}, {"t": "音乐和播客", "s": {"qx": 2, "cs": 1}}]}, {"q": "遇到外星人，第一句话是？", "o": [{"t": "“你们的世界是什么样的？”", "s": {"gc": 2, "jy": 1}}, {"t": "“能讲讲你们的历史吗？”", "s": {"jy": 2, "wj": 1}}, {"t": "“你们的时间怎么算？”", "s": {"sj": 2, "kd": 1}}, {"t": "“需要我帮你们带点什么吗？”", "s": {"kd": 2, "wj": 1}}]}, {"q": "周末最理想的状态是？", "o": [{"t": "研究一道新菜", "s": {"cs": 2, "mj": 1}}, {"t": "睡个好觉做个好梦", "s": {"mj": 2, "qx": 1}}, {"t": "给朋友调一杯治愈特饮", "s": {"qx": 2, "cs": 1}}, {"t": "约个新朋友聊聊天", "s": {"wj": 2, "jy": 1}}]}, {"q": "别人对你的第一印象常是？", "o": [{"t": "“这人记性真好”", "s": {"jy": 2, "mj": 1}}, {"t": "“这人很有条理”", "s": {"sj": 2, "kd": 1}}, {"t": "“这人特别靠谱”", "s": {"kd": 2, "sj": 1}}, {"t": "“这人看得很透”", "s": {"gc": 2, "jy": 1}}]}, {"q": "如果世界末日只剩一家店开着，你希望是？", "o": [{"t": "梦境体验馆", "s": {"mj": 2, "qx": 1}}, {"t": "治愈小铺", "s": {"qx": 2, "cs": 1}}, {"t": "星际联络站", "s": {"wj": 2, "mj": 1}}, {"t": "餐馆", "s": {"cs": 2, "kd": 1}}]}, {"q": "你最受不了哪种人？", "o": [{"t": "做事拖拖拉拉的", "s": {"sj": 2, "kd": 1}}, {"t": "说话不算话的", "s": {"kd": 2, "wj": 1}}, {"t": "偷窥别人隐私的", "s": {"gc": 2, "jy": 1}}, {"t": "总活在过去的人", "s": {"jy": 2, "gc": 1}}]}, {"q": "你的钱包里/包里常备？", "o": [{"t": "香薰/安慰小物", "s": {"qx": 2, "cs": 1}}, {"t": "名片/社交小礼物", "s": {"wj": 2, "jy": 1}}, {"t": "零食", "s": {"cs": 2, "kd": 1}}, {"t": "笔记本、随时记灵感", "s": {"mj": 2, "qx": 1}}]}, {"q": "哪种超能力最想要？", "o": [{"t": "瞬间移动、准时送达", "s": {"kd": 2, "sj": 1}}, {"t": "看透平行宇宙", "s": {"gc": 2, "jy": 1}}, {"t": "读取别人的记忆", "s": {"jy": 2, "wj": 1}}, {"t": "回到过去一小时", "s": {"sj": 2, "kd": 1}}]}, {"q": "深夜emo时你会？", "o": [{"t": "找人聊聊", "s": {"wj": 2, "jy": 1}}, {"t": "点夜宵吃点好的", "s": {"cs": 2, "qx": 1}}, {"t": "写点东西或画点画", "s": {"mj": 2, "qx": 1}}, {"t": "听歌、调心情", "s": {"qx": 2, "cs": 1}}]}, {"q": "你最喜欢的电影类型？", "o": [{"t": "纪录片", "s": {"gc": 2, "jy": 1}}, {"t": "怀旧片", "s": {"jy": 2, "gc": 1}}, {"t": "悬疑片", "s": {"sj": 2, "mj": 1}}, {"t": "公路片", "s": {"kd": 2, "gc": 1}}]}, {"q": "如果让你开一家店？", "o": [{"t": "深夜食堂", "s": {"cs": 2, "qx": 1}}, {"t": "造梦工作室", "s": {"mj": 2, "sj": 1}}, {"t": "情绪疗愈小铺", "s": {"qx": 2, "cs": 1}}, {"t": "星际驿站", "s": {"wj": 2, "gc": 1}}]}, {"q": "你在团队里常扮演？", "o": [{"t": "记得所有细节的人", "s": {"jy": 2, "gc": 1}}, {"t": "协调进度的管家", "s": {"sj": 2, "kd": 1}}, {"t": "跑腿办事的人", "s": {"kd": 2, "sj": 1}}, {"t": "默默观察的人", "s": {"gc": 2, "jy": 1}}]}, {"q": "最让你有成就感的事？", "o": [{"t": "别人夸你做的菜好吃", "s": {"cs": 2, "qx": 1}}, {"t": "帮人找回珍贵回忆", "s": {"jy": 2, "mj": 1}}, {"t": "做出一个好作品", "s": {"mj": 2, "gc": 1}}, {"t": "修好一件别人修不好的东西", "s": {"sj": 2, "kd": 1}}]}, {"q": "你理想的家是？", "o": [{"t": "什么都能自己修", "s": {"sj": 2, "kd": 1}}, {"t": "交通方便、随时能出发", "s": {"kd": 2, "gc": 1}}, {"t": "安静、能看风景", "s": {"gc": 2, "jy": 1}}, {"t": "摆满老物件、有故事", "s": {"jy": 2, "gc": 1}}]}, {"q": "面对陌生人，你？", "o": [{"t": "先观察他的情绪", "s": {"qx": 2, "wj": 1}}, {"t": "主动打招呼交朋友", "s": {"wj": 2, "jy": 1}}, {"t": "先请他吃点东西", "s": {"cs": 2, "qx": 1}}, {"t": "先想想他有什么故事", "s": {"mj": 2, "gc": 1}}]}, {"q": "你最擅长的“绝活”？", "o": [{"t": "从不迟到", "s": {"kd": 2, "sj": 1}}, {"t": "一眼看透人心", "s": {"gc": 2, "jy": 1}}, {"t": "过目不忘", "s": {"jy": 2, "gc": 1}}, {"t": "修东西", "s": {"sj": 2, "kd": 1}}]}, {"q": "如果只能带一样东西去外星球？", "o": [{"t": "一本外交手册", "s": {"wj": 2, "gc": 1}}, {"t": "调料包", "s": {"cs": 2, "kd": 1}}, {"t": "一本故事书", "s": {"mj": 2, "wj": 1}}, {"t": "一瓶安神香水", "s": {"qx": 2, "cs": 1}}]}, {"q": "你处理压力的方式？", "o": [{"t": "独自观察、想清楚", "s": {"gc": 2, "jy": 1}}, {"t": "翻旧物、怀旧", "s": {"jy": 2, "mj": 1}}, {"t": "列个计划让自己安心", "s": {"sj": 2, "kd": 1}}, {"t": "运动、干活发泄", "s": {"kd": 2, "sj": 1}}]}, {"q": "别人夸你，你最爱听？", "o": [{"t": "“你做饭绝了”", "s": {"cs": 2, "qx": 1}}, {"t": "“你脑洞真大”", "s": {"mj": 2, "wj": 1}}, {"t": "“跟你在一起很舒服”", "s": {"qx": 2, "cs": 1}}, {"t": "“你人缘真好”", "s": {"wj": 2, "jy": 1}}]}, {"q": "你最向往的生活？", "o": [{"t": "收集一万个故事", "s": {"jy": 2, "gc": 1}}, {"t": "时间自由、井井有条", "s": {"sj": 2, "kd": 1}}, {"t": "自由自在、想走就走", "s": {"kd": 2, "gc": 1}}, {"t": "看遍世界", "s": {"gc": 2, "jy": 1}}]}, {"q": "遇到难题，你第一反应？", "o": [{"t": "换个角度想想", "s": {"mj": 2, "gc": 1}}, {"t": "先让自己冷静下来", "s": {"qx": 2, "cs": 1}}, {"t": "找人商量商量", "s": {"wj": 2, "jy": 1}}, {"t": "先吃饱再想", "s": {"cs": 2, "qx": 1}}]}, {"q": "你的朋友圈常发？", "o": [{"t": "日程和干货", "s": {"sj": 2, "kd": 1}}, {"t": "日常和跑腿见闻", "s": {"kd": 2, "gc": 1}}, {"t": "风景和观察", "s": {"gc": 2, "jy": 1}}, {"t": "老照片和回忆", "s": {"jy": 2, "gc": 1}}]}, {"q": "如果给自己起个宇宙外号？", "o": [{"t": "“心情调香师”", "s": {"qx": 2, "cs": 1}}, {"t": "“星际和事佬”", "s": {"wj": 2, "gc": 1}}, {"t": "“星际大厨”", "s": {"cs": 2, "kd": 1}}, {"t": "“造梦者”", "s": {"mj": 2, "qx": 1}}]}, {"q": "你觉得平行宇宙里的另一个你，正在？", "o": [{"t": "送快递", "s": {"kd": 2, "sj": 1}}, {"t": "观察世界", "s": {"gc": 2, "jy": 1}}, {"t": "写回忆录", "s": {"jy": 2, "gc": 1}}, {"t": "修时光机", "s": {"sj": 2, "kd": 1}}]}];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>

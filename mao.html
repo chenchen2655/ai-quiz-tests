@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你是哪种猫 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f2e4d5;color:#3a2c22;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fffaf3;border:1px solid #ecdcc8;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(0,0,0,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #c98a2f;color:#c98a2f;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#e08a3c;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#6b5744;margin-bottom:16px}
+.meta{font-size:13px;color:#a08a74;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#e08a3c;color:#ffffff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#e08a3c;border:1.5px solid #e08a3c}
+.note{font-size:12px;color:#a08a74;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#a08a74;margin-bottom:8px}
+.progress{height:8px;background:#ead9c3;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#e08a3c,#d4a017);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#ffffff;border:1.5px solid #e5d3ba;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#3a2c22;cursor:pointer}
+.opt:active{border-color:#e08a3c;background:#fdf3e3}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#f7ead9;color:#e08a3c;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#a08a74;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:36px;color:#e08a3c;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#f9e8d2;color:#8a5a1d;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#6b5744;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #d8b98a;background:#fdf3e3;border-radius:10px;padding:13px 12px;font-size:15px;color:#7a5a1d;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#a08a74;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:66px;font-size:13px;color:#6b5744;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#f0e2cd;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#e08a3c,#d4a017);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#a08a74;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#e08a3c;margin:16px 0 4px}
+.divider{height:1px;background:#ecdcc8;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你是哪种猫</h1>
+      <p class="sub">30 道猫咪小题，测测你的灵魂是哪种猫——橘猫、布偶，还是流浪猫王？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你是哪种猫</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {"jm": {"name": "橘猫", "tag": "干饭第一名 · 十橘九胖", "desc": "你是天生的干饭王，十橘九胖，剩下那个还在长胖。性格憨厚，走到哪儿吃到哪儿。你的快乐很简单：一碗猫粮，一个太阳，就是整个世界。", "share": "我是橘猫，干饭第一名，你呢？"}, "bo": {"name": "布偶", "tag": "仙气飘飘 · 颜值担当", "desc": "你是行走的仙气本仙。颜值担当，优雅高贵，一举一动都像在拍写真。别人靠实力，你靠脸——而你的脸，从来没输过。", "share": "我是布偶，仙气飘飘，你呢？"}, "lh": {"name": "狸花", "tag": "中华田园猫 · 机智勇敢", "desc": "你是中华田园猫的骄傲。机智、勇敢、身手敏捷，上树下河无所不能。野性与温柔并存，是猫界的实力派。", "share": "我是狸花，机智勇敢，你呢？"}, "hm": {"name": "黑猫", "tag": "神秘优雅 · 暗夜精灵", "desc": "你是暗夜里的精灵，神秘又优雅。一双眼睛能看透人心。别人觉得你高冷，只有你知道，你只是慢热——熟了之后，比谁都粘人。", "share": "我是黑猫，神秘优雅，你呢？"}, "xl": {"name": "暹罗", "tag": "话痨本痨 · 粘人精", "desc": "你是话痨本痨，走到哪儿说到哪儿。粘人是你的超能力，撒娇是你的必杀技。你的字典里没有“安静”两个字，但有你在，家里永远热闹。", "share": "我是暹罗，话痨本痨，你呢？"}, "yd": {"name": "英短", "tag": "稳重绅士 · 慢热暖男", "desc": "你是稳重绅士，慢热暖男。不争不抢，安安静静地待在一边。但只要你认定的主人，你会用一辈子去守护。你的爱，深沉又长久。", "share": "我是英短，稳重绅士，你呢？"}, "ll": {"name": "流浪猫王", "tag": "街头霸王 · 自由灵魂", "desc": "你是街头霸王，自由的灵魂。不属于任何人，只属于整个世界。你的江湖在屋顶、在巷子、在每一个有阳光的午后。自由，是你唯一的信仰。", "share": "我是流浪猫王，自由灵魂，你呢？"}, "nn": {"name": "奶牛猫", "tag": "黑白分明 · 戏精本精", "desc": "你是黑白分明的戏精本精。上一秒还在优雅舔毛，下一秒就满屋狂奔。你的日常就是一部情景喜剧，而你，是永远的主角。", "share": "我是奶牛猫，黑白分明，你呢？"}};
+var ARCH_ORDER = ["jm", "bo", "lh", "hm", "xl", "yd", "ll", "nn"];
+var QUESTIONS = [{"q": "你的饭量？", "o": [{"t": "很大，永远吃不饱", "s": {"jm": 2, "nn": 1}}, {"t": "不挑食，有啥吃啥", "s": {"lh": 2, "hm": 1}}, {"t": "吃得精致，讲究仪式感", "s": {"xl": 2, "yd": 1}}, {"t": "饥一顿饱一顿也行", "s": {"ll": 2, "lh": 1}}]}, {"q": "你喜欢的天气？", "o": [{"t": "阳光明媚，适合晒太阳", "s": {"bo": 2, "lh": 1}}, {"t": "阴天，神秘又安静", "s": {"hm": 2, "lh": 1}}, {"t": "室内恒温最舒服", "s": {"yd": 2, "lh": 1}}, {"t": "下雨天，适合发呆", "s": {"nn": 2, "lh": 1}}]}, {"q": "你的运动能力？", "o": [{"t": "爬树跳墙不在话下", "s": {"lh": 2, "nn": 1}}, {"t": "优雅地散步", "s": {"xl": 2, "yd": 1}}, {"t": "翻墙过院如履平地", "s": {"ll": 2, "lh": 1}}, {"t": "跑两步就喘", "s": {"jm": 2, "yd": 1}}]}, {"q": "半夜，你在干嘛？", "o": [{"t": "悄悄巡视领地", "s": {"hm": 2, "lh": 1}}, {"t": "睡得正香", "s": {"yd": 2, "hm": 1}}, {"t": "突然开始跑酷", "s": {"nn": 2, "lh": 1}}, {"t": "黏着主人要抱抱", "s": {"bo": 2, "xl": 1}}]}, {"q": "你和主人的关系？", "o": [{"t": "主人是我的仆人", "s": {"xl": 2, "yd": 1}}, {"t": "我是这条街的老大，主人是小弟", "s": {"ll": 2, "hm": 1}}, {"t": "主人是我的饭票", "s": {"jm": 2, "nn": 1}}, {"t": "平起平坐的好兄弟", "s": {"lh": 2, "ll": 1}}]}, {"q": "你的表情管理？", "o": [{"t": "永远一副淡定的脸", "s": {"yd": 2, "bo": 1}}, {"t": "丰富多彩", "s": {"nn": 2, "jm": 1}}, {"t": "楚楚可怜", "s": {"bo": 2, "xl": 1}}, {"t": "神秘莫测", "s": {"hm": 2, "ll": 1}}]}, {"q": "你的生存技能？", "o": [{"t": "满级", "s": {"ll": 2, "lh": 1}}, {"t": "蹭饭满级", "s": {"jm": 2, "nn": 1}}, {"t": "捕猎满级", "s": {"lh": 2, "ll": 1}}, {"t": "卖萌满级", "s": {"xl": 2, "yd": 1}}]}, {"q": "你的配色？", "o": [{"t": "黑白分明", "s": {"nn": 2, "lh": 1}}, {"t": "奶油色", "s": {"bo": 2, "xl": 1}}, {"t": "纯黑", "s": {"hm": 2, "ll": 1}}, {"t": "灰蓝", "s": {"yd": 2, "bo": 1}}]}, {"q": "看到好吃的，你？", "o": [{"t": "立刻扑上去", "s": {"jm": 2, "nn": 1}}, {"t": "先闻闻再决定", "s": {"lh": 2, "xl": 1}}, {"t": "等人喂到嘴边", "s": {"xl": 2, "yd": 1}}, {"t": "自己想办法搞到", "s": {"ll": 2, "jm": 1}}]}, {"q": "别人夸你可爱，你？", "o": [{"t": "配合地卖个萌", "s": {"bo": 2, "xl": 1}}, {"t": "高冷地走开", "s": {"hm": 2, "yd": 1}}, {"t": "愣一下，然后继续发呆", "s": {"yd": 2, "jm": 1}}, {"t": "得意地甩甩尾巴", "s": {"nn": 2, "yd": 1}}]}, {"q": "看到一只鸟，你？", "o": [{"t": "立刻进入狩猎模式", "s": {"lh": 2, "ll": 1}}, {"t": "优雅地欣赏", "s": {"xl": 2, "yd": 1}}, {"t": "淡定地路过", "s": {"ll": 2, "hm": 1}}, {"t": "鸟？能吃吗", "s": {"jm": 2, "nn": 1}}]}, {"q": "你的性格关键词？", "o": [{"t": "神秘", "s": {"hm": 2, "ll": 1}}, {"t": "淡定", "s": {"yd": 2, "bo": 1}}, {"t": "搞笑", "s": {"nn": 2, "jm": 1}}, {"t": "温顺", "s": {"bo": 2, "xl": 1}}]}, {"q": "你的颜值？", "o": [{"t": "优雅高贵", "s": {"xl": 2, "yd": 1}}, {"t": "风霜里透着帅气", "s": {"ll": 2, "hm": 1}}, {"t": "圆润可爱", "s": {"jm": 2, "yd": 1}}, {"t": "野性十足", "s": {"lh": 2, "ll": 1}}]}, {"q": "被剪指甲时，你？", "o": [{"t": "淡定接受", "s": {"yd": 2, "bo": 1}}, {"t": "趁机表演一个后空翻", "s": {"nn": 2, "lh": 1}}, {"t": "可怜巴巴地求饶", "s": {"bo": 2, "xl": 1}}, {"t": "直接消失", "s": {"hm": 2, "ll": 1}}]}, {"q": "你的领地是？", "o": [{"t": "整条街", "s": {"ll": 2, "hm": 1}}, {"t": "沙发", "s": {"jm": 2, "bo": 1}}, {"t": "整个小区", "s": {"lh": 2, "ll": 1}}, {"t": "阳台上的贵妃椅", "s": {"xl": 2, "bo": 1}}]}, {"q": "你的走路姿势？", "o": [{"t": "一蹦一跳", "s": {"nn": 2, "jm": 1}}, {"t": "优雅缓慢", "s": {"bo": 2, "xl": 1}}, {"t": "无声无息", "s": {"hm": 2, "ll": 1}}, {"t": "稳重踏实", "s": {"yd": 2, "jm": 1}}]}, {"q": "你的体型？", "o": [{"t": "圆润", "s": {"jm": 2, "bo": 1}}, {"t": "精瘦灵活", "s": {"lh": 2, "ll": 1}}, {"t": "修长优雅", "s": {"xl": 2, "bo": 1}}, {"t": "结实有肌肉", "s": {"ll": 2, "jm": 1}}]}, {"q": "你的睡眠姿势？", "o": [{"t": "四脚朝天", "s": {"bo": 2, "jm": 1}}, {"t": "蜷成一团", "s": {"hm": 2, "yd": 1}}, {"t": "端端正正", "s": {"yd": 2, "bo": 1}}, {"t": "怎么舒服怎么来", "s": {"nn": 2, "lh": 1}}]}, {"q": "你的地盘意识？", "o": [{"t": "很强，我的地盘我做主", "s": {"lh": 2, "ll": 1}}, {"t": "优雅地巡视", "s": {"xl": 2, "bo": 1}}, {"t": "整条街都是我的", "s": {"ll": 2, "hm": 1}}, {"t": "哪里有吃的哪里就是家", "s": {"jm": 2, "nn": 1}}]}, {"q": "遇到陌生人，你？", "o": [{"t": "躲在暗处观察", "s": {"hm": 2, "ll": 1}}, {"t": "淡定地看一眼", "s": {"yd": 2, "bo": 1}}, {"t": "好奇地凑上去", "s": {"nn": 2, "jm": 1}}, {"t": "直接求抱抱", "s": {"bo": 2, "xl": 1}}]}, {"q": "你的日常是？", "o": [{"t": "优雅地晒太阳", "s": {"xl": 2, "bo": 1}}, {"t": "巡视整条街", "s": {"ll": 2, "hm": 1}}, {"t": "吃了睡，睡了吃", "s": {"jm": 2, "nn": 1}}, {"t": "上蹿下跳", "s": {"lh": 2, "jm": 1}}]}, {"q": "你的社交方式？", "o": [{"t": "高冷，不主动", "s": {"yd": 2, "hm": 1}}, {"t": "自来熟", "s": {"nn": 2, "bo": 1}}, {"t": "黏人精", "s": {"bo": 2, "xl": 1}}, {"t": "神出鬼没", "s": {"hm": 2, "ll": 1}}]}, {"q": "你的故事感？", "o": [{"t": "满身伤疤，都是故事", "s": {"ll": 2, "hm": 1}}, {"t": "圆滚滚的，都是饭", "s": {"jm": 2, "nn": 1}}, {"t": "眼神里有光", "s": {"lh": 2, "xl": 1}}, {"t": "自带BGM", "s": {"xl": 2, "bo": 1}}]}, {"q": "你最害怕什么？", "o": [{"t": "洗澡", "s": {"nn": 2, "jm": 1}}, {"t": "被冷落", "s": {"bo": 2, "xl": 1}}, {"t": "被发现", "s": {"hm": 2, "ll": 1}}, {"t": "被吵醒", "s": {"yd": 2, "jm": 1}}]}, {"q": "你的口头禅/代表动作是？", "o": [{"t": "“再来一碗”", "s": {"jm": 2, "nn": 1}}, {"t": "“这也能吃？”", "s": {"lh": 2, "jm": 1}}, {"t": "“本喵要优雅”", "s": {"xl": 2, "bo": 1}}, {"t": "“江湖再见”", "s": {"ll": 2, "hm": 1}}]}, {"q": "你的朋友圈画风？", "o": [{"t": "全是自拍", "s": {"bo": 2, "xl": 1}}, {"t": "神秘黑白照", "s": {"hm": 2, "ll": 1}}, {"t": "表情包", "s": {"yd": 2, "nn": 1}}, {"t": "搞笑日常", "s": {"nn": 2, "jm": 1}}]}, {"q": "你的叫声是？", "o": [{"t": "清脆响亮", "s": {"lh": 2, "jm": 1}}, {"t": "细声细气", "s": {"xl": 2, "bo": 1}}, {"t": "沙哑有故事", "s": {"ll": 2, "hm": 1}}, {"t": "洪亮有穿透力", "s": {"jm": 2, "nn": 1}}]}, {"q": "你最喜欢的玩具？", "o": [{"t": "一个纸箱", "s": {"hm": 2, "yd": 1}}, {"t": "什么都不玩，只想睡觉", "s": {"yd": 2, "jm": 1}}, {"t": "会动的任何东西", "s": {"nn": 2, "lh": 1}}, {"t": "毛绒玩具", "s": {"bo": 2, "jm": 1}}]}, {"q": "你觉得自己最像？", "o": [{"t": "贵族", "s": {"xl": 2, "bo": 1}}, {"t": "江湖大佬", "s": {"ll": 2, "hm": 1}}, {"t": "干饭王", "s": {"jm": 2, "nn": 1}}, {"t": "野孩子", "s": {"lh": 2, "ll": 1}}]}, {"q": "一句话形容你这只猫？", "o": [{"t": "“淡定是我的超能力”", "s": {"yd": 2, "bo": 1}}, {"t": "“快乐就完事了”", "s": {"nn": 2, "jm": 1}}, {"t": "“抱抱我嘛”", "s": {"bo": 2, "xl": 1}}, {"t": "“别看我，看路”", "s": {"hm": 2, "ll": 1}}]}];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测你的 AI 搭档 | 趣味测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#e2ecf5;color:#1e2c3d;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#f8fcff;border:1px solid #c8dcea;border-radius:18px;padding:26px 20px;box-shadow:0 4px 20px rgba(0,0,0,.10)}
+.center{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border:1px solid #4a90c9;color:#4a90c9;border-radius:999px;font-size:13px;letter-spacing:3px;margin-bottom:16px}
+h1{font-family:"Songti SC","STSong",serif;font-size:32px;color:#2b7cd3;letter-spacing:2px;margin-bottom:12px}
+.sub{font-size:16px;line-height:1.7;color:#4a5f7a;margin-bottom:16px}
+.meta{font-size:13px;color:#8a9cb2;margin-bottom:20px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:#2b7cd3;color:#ffffff;font-size:17px;letter-spacing:2px;cursor:pointer;margin-top:14px}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;color:#2b7cd3;border:1.5px solid #2b7cd3}
+.note{font-size:12px;color:#8a9cb2;text-align:center;margin-top:16px;line-height:1.6}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:#8a9cb2;margin-bottom:8px}
+.progress{height:8px;background:#cfdeeb;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#2b7cd3,#38b6d9);border-radius:4px;transition:width .3s ease}
+h2{font-size:19px;line-height:1.6;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#ffffff;border:1.5px solid #b8d0e4;border-radius:12px;padding:14px 14px;margin-top:10px;font-size:16px;line-height:1.55;color:#1e2c3d;cursor:pointer}
+.opt:active{border-color:#2b7cd3;background:#eef6fd}
+.letter{display:inline-block;width:22px;height:22px;border-radius:50%;background:#e8f2fa;color:#2b7cd3;text-align:center;font-size:13px;line-height:22px;margin-right:10px;vertical-align:1px}
+.rlabel{font-size:14px;color:#8a9cb2;letter-spacing:2px;margin-bottom:8px}
+.rname{font-family:"Songti SC","STSong",serif;font-size:36px;color:#2b7cd3;letter-spacing:4px;margin-bottom:10px}
+.rtag{display:inline-block;background:#ddeefb;color:#1d5a8a;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.rdesc{font-size:16px;line-height:1.8;color:#4a5f7a;text-align:left;margin-bottom:16px}
+.rshare{border:1px dashed #9ab8d4;background:#eef6fd;border-radius:10px;padding:13px 12px;font-size:15px;color:#2a5a7a;line-height:1.6;margin-bottom:18px}
+.top3{text-align:left;margin-bottom:8px}
+.top3title{font-size:14px;color:#8a9cb2;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.blabel{width:66px;font-size:13px;color:#4a5f7a;flex-shrink:0}
+.btrack{flex:1;height:8px;background:#dbe9f4;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:linear-gradient(90deg,#2b7cd3,#38b6d9);border-radius:4px}
+.bpct{width:36px;font-size:12px;color:#8a9cb2;text-align:right;flex-shrink:0}
+.hint{font-size:14px;color:#2b7cd3;margin:16px 0 4px}
+.divider{height:1px;background:#c8dcea;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen-start" class="screen active">
+    <div class="card center">
+      <div class="badge">趣味测试</div>
+      <h1>测你的 AI 搭档</h1>
+      <p class="sub">30 道搭档小题，测测最适合你的 AI 是哪一款——毒舌助手、温柔管家，还是深夜树洞？</p>
+      <div class="meta">30 道题 · 约 2 分钟</div>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="note">娱乐测试，仅供参考</p>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="qtop"><span id="qnum"></span><span>凭第一感觉选</span></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="card">
+      <h2 id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+    <p class="note">不用想太多，第一反应最准</p>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="card center">
+      <div class="rlabel">你的 AI 搭档是</div>
+      <div id="rname" class="rname"></div>
+      <div id="rtag" class="rtag"></div>
+      <p id="rdesc" class="rdesc"></p>
+      <div id="rshare" class="rshare"></div>
+      <div class="top3">
+        <div class="top3title">你的前三特质</div>
+        <div id="rbars"></div>
+      </div>
+      <div class="divider"></div>
+      <p class="hint">截图分享给朋友，看看他们是什么身份</p>
+      <button class="btn" onclick="startQuiz()">再测一次</button>
+      <p class="note">娱乐测试，仅供参考 · 结果不作任何实际依据</p>
+    </div>
+  </div>
+
+</div>
+<script>
+var ARCH = {"ds": {"name": "毒舌助手", "tag": "嘴毒心暖 · 一针见血", "desc": "你嘴毒心暖，一针见血。别人绕弯子，你直戳要害。被你怼过的人，最后都成了你的朋友——因为你说的，句句都是实话。", "share": "我是毒舌助手，嘴毒心暖，你呢？"}, "wg": {"name": "温柔管家", "tag": "温柔体贴 · 细致入微", "desc": "你温柔体贴，细致入微。别人的需求，你总能提前想到。跟你在一起，连空气都是暖的。你的温柔，是润物细无声的那种。", "share": "我是温柔管家，温柔体贴，你呢？"}, "cy": {"name": "创意搭子", "tag": "脑洞大开 · 灵感不断", "desc": "你脑洞大开，灵感不断。别人还在想第一步，你已经想到第十步的十个版本。跟你做搭档，永远不缺惊喜——只缺时间把点子都实现。", "share": "我是创意搭子，脑洞大开，你呢？"}, "js": {"name": "冷面军师", "tag": "冷静理性 · 运筹帷幄", "desc": "你冷静理性，运筹帷幄。别人慌的时候，你已经在算胜率。你的冷静不是冷漠，是看透之后的从容。听你的，准没错。", "share": "我是冷面军师，冷静理性，你呢？"}, "hl": {"name": "话痨朋友", "tag": "话痨本痨 · 快乐源泉", "desc": "你是话痨本痨，快乐源泉。走到哪儿说到哪儿，冷场是什么？不存在的。有你在的地方，永远热热闹闹。", "share": "我是话痨朋友，话痨本痨，你呢？"}, "xl": {"name": "效率狂魔", "tag": "效率至上 · 雷厉风行", "desc": "你效率至上，雷厉风行。能五分钟搞定的事，绝不拖到六分钟。你的时间表精确到分钟，你的执行力让人望尘莫及。", "share": "我是效率狂魔，效率至上，你呢？"}, "sd": {"name": "深夜树洞", "tag": "深夜倾听 · 情绪收容", "desc": "你是深夜倾听者，情绪收容所。别人的秘密、心事、委屈，都放心交给你。你从不评判，只静静听着——有时候，倾听就是最好的安慰。", "share": "我是深夜树洞，深夜倾听，你呢？"}, "qn": {"name": "全能管家", "tag": "全能选手 · 无所不能", "desc": "你是全能选手，无所不能。上得厅堂，下得厨房；能写代码，能煲鸡汤。别人需要一个团队，你一个人就是一支队伍。", "share": "我是全能管家，全能选手，你呢？"}};
+var ARCH_ORDER = ["ds", "wg", "cy", "js", "hl", "xl", "sd", "qn"];
+var QUESTIONS = [{"q": "你希望AI怎么跟你说话？", "o": [{"t": "直接点出问题，别绕弯子", "s": {"ds": 2, "js": 1}}, {"t": "天马行空，脑洞大开", "s": {"cy": 2, "ds": 1}}, {"t": "多说点，我爱听", "s": {"hl": 2, "cy": 1}}, {"t": "温柔倾听，不评判", "s": {"sd": 2, "qn": 1}}]}, {"q": "早上起床，你希望AI？", "o": [{"t": "温柔地叫醒你", "s": {"wg": 2, "sd": 1}}, {"t": "直接列出今日计划", "s": {"js": 2, "xl": 1}}, {"t": "催你起床，别磨蹭", "s": {"xl": 2, "js": 1}}, {"t": "帮你安排好一切", "s": {"qn": 2, "ds": 1}}]}, {"q": "你的灵感来源？", "o": [{"t": "天马行空", "s": {"cy": 2, "hl": 1}}, {"t": "和人聊天", "s": {"hl": 2, "cy": 1}}, {"t": "深夜独处", "s": {"sd": 2, "ds": 1}}, {"t": "被人“怼”出来的", "s": {"ds": 2, "cy": 1}}]}, {"q": "做决定时，你？", "o": [{"t": "冷静分析利弊", "s": {"js": 2, "ds": 1}}, {"t": "追求效率", "s": {"xl": 2, "js": 1}}, {"t": "希望有人帮你决定", "s": {"qn": 2, "wg": 1}}, {"t": "希望有人支持你", "s": {"wg": 2, "sd": 1}}]}, {"q": "无聊时，你会？", "o": [{"t": "找人聊天", "s": {"hl": 2, "cy": 1}}, {"t": "独自发呆", "s": {"sd": 2, "ds": 1}}, {"t": "吐槽", "s": {"ds": 2, "hl": 1}}, {"t": "画画", "s": {"cy": 2, "hl": 1}}]}, {"q": "你的待办清单？", "o": [{"t": "满满当当", "s": {"xl": 2, "qn": 1}}, {"t": "交给AI", "s": {"qn": 2, "wg": 1}}, {"t": "温馨提醒", "s": {"wg": 2, "sd": 1}}, {"t": "逻辑清晰", "s": {"js": 2, "xl": 1}}]}, {"q": "深夜，你在干嘛？", "o": [{"t": "想心事", "s": {"sd": 2, "qn": 1}}, {"t": "刷手机吐槽", "s": {"ds": 2, "hl": 1}}, {"t": "画画", "s": {"cy": 2, "hl": 1}}, {"t": "找人聊天", "s": {"hl": 2, "cy": 1}}]}, {"q": "你希望AI帮你做什么？", "o": [{"t": "什么都帮", "s": {"qn": 2, "wg": 1}}, {"t": "照顾生活", "s": {"wg": 2, "sd": 1}}, {"t": "出谋划策", "s": {"js": 2, "ds": 1}}, {"t": "提高效率", "s": {"xl": 2, "js": 1}}]}, {"q": "你的工作风格？", "o": [{"t": "快准狠", "s": {"ds": 2, "xl": 1}}, {"t": "灵感来了挡不住", "s": {"cy": 2, "hl": 1}}, {"t": "边聊边干", "s": {"hl": 2, "cy": 1}}, {"t": "深夜效率最高", "s": {"sd": 2, "ds": 1}}]}, {"q": "遇到难题，你希望AI？", "o": [{"t": "先安慰你", "s": {"wg": 2, "sd": 1}}, {"t": "冷静分析", "s": {"js": 2, "ds": 1}}, {"t": "帮你提高效率", "s": {"xl": 2, "js": 1}}, {"t": "直接给出解决方案", "s": {"qn": 2, "js": 1}}]}, {"q": "你的创意时刻是？", "o": [{"t": "洗澡时", "s": {"cy": 2, "hl": 1}}, {"t": "聊天时", "s": {"hl": 2, "cy": 1}}, {"t": "深夜", "s": {"sd": 2, "ds": 1}}, {"t": "被批评后", "s": {"ds": 2, "js": 1}}]}, {"q": "你的工作状态？", "o": [{"t": "冷静专注", "s": {"js": 2, "xl": 1}}, {"t": "高效", "s": {"xl": 2, "js": 1}}, {"t": "希望AI全包", "s": {"qn": 2, "wg": 1}}, {"t": "需要鼓励", "s": {"wg": 2, "sd": 1}}]}, {"q": "你的朋友圈画风？", "o": [{"t": "话痨日常", "s": {"hl": 2, "cy": 1}}, {"t": "深夜emo", "s": {"sd": 2, "qn": 1}}, {"t": "毒舌点评", "s": {"ds": 2, "js": 1}}, {"t": "脑洞大开", "s": {"cy": 2, "hl": 1}}]}, {"q": "你的桌面？", "o": [{"t": "高效整洁", "s": {"xl": 2, "js": 1}}, {"t": "应有尽有", "s": {"qn": 2, "wg": 1}}, {"t": "温馨舒适", "s": {"wg": 2, "sd": 1}}, {"t": "极简", "s": {"js": 2, "xl": 1}}]}, {"q": "你的emo时刻是？", "o": [{"t": "深夜", "s": {"sd": 2, "qn": 1}}, {"t": "被人怼", "s": {"ds": 2, "js": 1}}, {"t": "灵感枯竭", "s": {"cy": 2, "hl": 1}}, {"t": "没人聊天", "s": {"hl": 2, "cy": 1}}]}, {"q": "你的理想AI是？", "o": [{"t": "全能", "s": {"qn": 2, "wg": 1}}, {"t": "温柔", "s": {"wg": 2, "sd": 1}}, {"t": "聪明", "s": {"js": 2, "xl": 1}}, {"t": "高效", "s": {"xl": 2, "js": 1}}]}, {"q": "你和AI相处时最看重什么？", "o": [{"t": "真话", "s": {"ds": 2, "js": 1}}, {"t": "创意", "s": {"cy": 2, "hl": 1}}, {"t": "陪伴感", "s": {"hl": 2, "sd": 1}}, {"t": "懂我", "s": {"sd": 2, "qn": 1}}]}, {"q": "你的时间管理？", "o": [{"t": "需要人提醒", "s": {"wg": 2, "xl": 1}}, {"t": "自己规划", "s": {"js": 2, "xl": 1}}, {"t": "追求极致效率", "s": {"xl": 2, "qn": 1}}, {"t": "交给AI全权安排", "s": {"qn": 2, "wg": 1}}]}, {"q": "你的社交方式？", "o": [{"t": "脑洞大开", "s": {"cy": 2, "hl": 1}}, {"t": "话痨", "s": {"hl": 2, "cy": 1}}, {"t": "深夜长谈", "s": {"sd": 2, "qn": 1}}, {"t": "毒舌", "s": {"ds": 2, "js": 1}}]}, {"q": "你的理想生活是？", "o": [{"t": "一切尽在掌控", "s": {"js": 2, "xl": 1}}, {"t": "高效有序", "s": {"xl": 2, "qn": 1}}, {"t": "衣来伸手饭来张口", "s": {"qn": 2, "wg": 1}}, {"t": "被温柔以待", "s": {"wg": 2, "sd": 1}}]}, {"q": "你的微信聊天风格？", "o": [{"t": "语音轰炸", "s": {"hl": 2, "cy": 1}}, {"t": "深夜长文", "s": {"sd": 2, "wg": 1}}, {"t": "简短犀利", "s": {"ds": 2, "js": 1}}, {"t": "表情包大战", "s": {"cy": 2, "hl": 1}}]}, {"q": "你的旅行计划？", "o": [{"t": "精确到分钟", "s": {"xl": 2, "js": 1}}, {"t": "一站式安排", "s": {"qn": 2, "wg": 1}}, {"t": "慢慢来", "s": {"wg": 2, "sd": 1}}, {"t": "提前做好攻略", "s": {"js": 2, "xl": 1}}]}, {"q": "你的秘密？", "o": [{"t": "藏在心里", "s": {"sd": 2, "wg": 1}}, {"t": "吐槽出来", "s": {"ds": 2, "hl": 1}}, {"t": "画出来", "s": {"cy": 2, "hl": 1}}, {"t": "说给朋友听", "s": {"hl": 2, "sd": 1}}]}, {"q": "你的生活痛点是？", "o": [{"t": "太多事要管", "s": {"qn": 2, "wg": 1}}, {"t": "缺乏关怀", "s": {"wg": 2, "sd": 1}}, {"t": "决策困难", "s": {"js": 2, "xl": 1}}, {"t": "效率太低", "s": {"xl": 2, "js": 1}}]}, {"q": "你的最受不了AI什么？", "o": [{"t": "废话太多", "s": {"ds": 2, "js": 1}}, {"t": "太死板，没创意", "s": {"cy": 2, "ds": 1}}, {"t": "太安静", "s": {"hl": 2, "cy": 1}}, {"t": "太理性，没温度", "s": {"sd": 2, "wg": 1}}]}, {"q": "你的生活状态？", "o": [{"t": "需要被照顾", "s": {"wg": 2, "sd": 1}}, {"t": "井井有条", "s": {"js": 2, "xl": 1}}, {"t": "忙碌高效", "s": {"xl": 2, "qn": 1}}, {"t": "什么都想交给AI", "s": {"qn": 2, "wg": 1}}]}, {"q": "你的解压方式？", "o": [{"t": "画画/写东西", "s": {"cy": 2, "hl": 1}}, {"t": "找人聊天", "s": {"hl": 2, "sd": 1}}, {"t": "深夜独处", "s": {"sd": 2, "wg": 1}}, {"t": "吐槽", "s": {"ds": 2, "hl": 1}}]}, {"q": "你的手机里最多的App是？", "o": [{"t": "效率工具", "s": {"js": 2, "xl": 1}}, {"t": "待办清单", "s": {"xl": 2, "qn": 1}}, {"t": "生活服务", "s": {"qn": 2, "wg": 1}}, {"t": "治愈系", "s": {"wg": 2, "sd": 1}}]}, {"q": "你的快乐来源？", "o": [{"t": "和人聊天", "s": {"hl": 2, "cy": 1}}, {"t": "独处", "s": {"sd": 2, "ds": 1}}, {"t": "吐槽", "s": {"ds": 2, "hl": 1}}, {"t": "创作", "s": {"cy": 2, "hl": 1}}]}, {"q": "一句话形容你和AI的关系？", "o": [{"t": "“效率就是生命”", "s": {"xl": 2, "qn": 1}}, {"t": "“有AI，啥都不用愁”", "s": {"qn": 2, "wg": 1}}, {"t": "“AI是我的温柔管家”", "s": {"wg": 2, "sd": 1}}, {"t": "“AI是我的军师”", "s": {"js": 2, "ds": 1}}]}];
+var idx = 0;
+var scores = {};
+var prim = {};
+function resetScores(){ ARCH_ORDER.forEach(function(k){ scores[k]=0; prim[k]=0; }); }
+resetScores();
+function $(id){ return document.getElementById(id); }
+function show(id){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++){ screens[i].classList.remove("active"); }
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  idx = 0;
+  resetScores();
+  show("screen-quiz");
+  renderQ();
+}
+function renderQ(){
+  var q = QUESTIONS[idx];
+  $("qnum").textContent = "第 " + (idx+1) + " / " + QUESTIONS.length + " 题";
+  $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + "ABCD"[i] + "</span>" + opt.t;
+    b.onclick = function(){ answer(opt); };
+    box.appendChild(b);
+  });
+}
+function answer(opt){
+  var keys = Object.keys(opt.s);
+  var best = null, bestV = -1;
+  keys.forEach(function(k){
+    scores[k] += opt.s[k];
+    if(opt.s[k] > bestV){ bestV = opt.s[k]; best = k; }
+  });
+  if(best){ prim[best]++; }
+  idx++;
+  if(idx < QUESTIONS.length){
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    renderQ();
+  } else {
+    showResult();
+  }
+}
+function computeResult(){
+  var best = ARCH_ORDER[0];
+  ARCH_ORDER.forEach(function(k){
+    if(scores[k] > scores[best] || (scores[k] === scores[best] && prim[k] > prim[best])){ best = k; }
+  });
+  return best;
+}
+function showResult(){
+  var best = computeResult();
+  var a = ARCH[best];
+  $("rname").textContent = a.name;
+  $("rtag").textContent = a.tag;
+  $("rdesc").textContent = a.desc;
+  $("rshare").textContent = "“" + a.share + "”";
+  var sorted = ARCH_ORDER.slice().sort(function(x,y){ return scores[y]-scores[x]; }).slice(0,3);
+  var max = 1;
+  ARCH_ORDER.forEach(function(k){ if(scores[k] > max){ max = scores[k]; } });
+  var html = "";
+  sorted.forEach(function(k){
+    var pct = Math.round(scores[k] / max * 100);
+    html += '<div class="brow"><span class="blabel">' + ARCH[k].name + '</span><div class="btrack"><div class="bfill" style="width:' + pct + '%"></div></div><span class="bpct">' + pct + '%</span></div>';
+  });
+  $("rbars").innerHTML = html;
+  $("bar").style.width = "100%";
+  show("screen-result");
+}
+</script>
+</body>
+</html>
